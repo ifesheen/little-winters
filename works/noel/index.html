@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0b">
+<meta name="color-scheme" content="dark">
+<title>NOËL — December 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <span class="date">December 2026</span>
+  <a class="mast" href="#" data-top>NOËL</a>
+  <button id="aboutBtn" aria-expanded="false" aria-controls="about">About</button>
+</header>
+<div id="about" hidden><p>NOËL is a Christmas magazine you scroll. Keep scrolling to turn the pages, or swipe, tap and use the arrow keys.</p></div>
+
+<main id="stage">
+  <canvas id="world" aria-hidden="true"></canvas>
+  <p id="inside"><em>Come in.</em><span>December is on the other side</span></p>
+  <h1 class="hero" id="hero"><span class="w1">Happy</span> <span class="w2">Holidays</span></h1>
+
+  <p class="line" id="l1"><i>01</i><span>Another year</span><span>is almost behind us</span></p>
+  <p class="line" id="l2"><i>02</i><span>Let’s remember</span><span>the happy moments</span></p>
+  <p class="line" id="l3"><i>03</i><span>And see</span><span>what’s coming next</span></p>
+
+  <div id="cardWrap">
+    <div id="card">
+      <div id="spin" tabindex="-1" role="group" aria-label="Magazine. Swipe, tap or use the arrow keys to turn the pages.">
+
+        <!-- leaf 1: pages 1 and 2 -->
+        <div class="leaf">
+          <section class="face cover" data-name="Cover">
+            <canvas id="c-cover" data-scene="gate" data-crop="17 -100 1088 1502" role="img" aria-label="A shut red door with a wreath, standing in the snow with light under it. Scroll to open it."></canvas>
+            <h2 class="title">NOËL</h2>
+            <div class="band">Merry Christmas</div>
+            <div class="meta">December 2026</div>
+          </section>
+          <section class="face rear holidays" data-name="Happy Holidays">
+            <h3><span>Happy</span><span>Holidays</span></h3>
+            <div class="oval"><canvas data-scene="orbit" data-crop="257 236 600 800" data-drift=".05" role="img" aria-label="A painted ornament with a snowy village on it"></canvas></div>
+            <footer><b>02</b><span>NOËL</span></footer>
+          </section>
+        </div>
+
+        <!-- leaf 2: pages 3 and 4 -->
+        <div class="leaf">
+          <section class="face letter" data-name="Dear Friends">
+            <h3>Dear Friends,</h3>
+            <p>Wishing you a warm and joyful Christmas.</p>
+            <p>I made this project to celebrate this magical time of year.</p>
+            <p>Now it’s your turn to share it with someone special.</p>
+            <p class="sign">With love</p>
+            <footer><span>December 2026</span><b>03</b></footer>
+          </section>
+          <section class="face rear plate high" data-name="The Lullaby">
+            <canvas data-scene="lullaby" data-crop="53 0 1016 1402" role="img" aria-label="A sleeping crescent moon resting on a cloud that rains gold stars onto a small tree"></canvas>
+            <h3><small>Dreams</small>The<br>Lullaby</h3>
+          </section>
+        </div>
+
+        <!-- leaf 3: pages 5 and 6 -->
+        <div class="leaf">
+          <section class="face story" data-name="A cloud that rains gold">
+            <p class="kicker">Dreams</p>
+            <h3>A cloud that rains gold</h3>
+            <p class="stand">A sleeping moon, a red ribbon and one very small tree catching all the light.</p>
+            <p class="body">The best hour of December is the one just before sleep. Dim the lamps, leave the tree on and read the same story you read last year. Nobody will mind knowing the ending.</p>
+            <p class="pull">Say goodnight slowly.</p>
+            <footer><span>NOËL</span><b>05</b></footer>
+          </section>
+          <section class="face rear plate spread high ink" data-name="Antlers">
+            <canvas data-scene="reindeer" data-crop="340 0 808.7 1116" role="img" aria-label="A reindeer asleep in the straw, its antlers hung with fir, ornaments and little lights"></canvas>
+            <h3><small>Rest</small>Antlers</h3>
+          </section>
+        </div>
+
+        <!-- leaf 4: pages 7 and 8 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="Antlers">
+            <canvas data-scene="reindeer" data-crop="1148.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Lights still on, eyes already closed.</p>
+          </section>
+          <section class="face rear plate" data-name="The Village">
+            <canvas data-scene="village" data-crop="20 0 1016 1402" role="img" aria-label="A crescent moon holding a snowy village, with ornaments swinging beneath it"></canvas>
+            <h3><small>Home</small>The Village</h3>
+          </section>
+        </div>
+
+        <!-- leaf 5: pages 9 and 10 -->
+        <div class="leaf">
+          <section class="face story" data-name="Everyone has arrived">
+            <p class="kicker">Home</p>
+            <h3>Everyone has arrived</h3>
+            <p class="stand">Lit windows, smoking chimneys and a bridge that leads back.</p>
+            <p class="body">A table does not need to match to be full. Pull up the kitchen stool, borrow a chair from next door and put the shy guest nearest the bread. Leave a light on for whoever is late.</p>
+            <p class="pull">There is room for one more.</p>
+            <footer><span>NOËL</span><b>09</b></footer>
+          </section>
+          <section class="face rear plate spread" data-name="Moon Bells">
+            <canvas data-scene="moonbells" data-crop="191 0 808.7 1116" role="img" aria-label="A crescent moon wrapped in red ribbon, with small gold bells hanging from it"></canvas>
+            <h3><small>Listen</small>Moon Bells</h3>
+          </section>
+        </div>
+
+        <!-- leaf 6: pages 11 and 12 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="Moon Bells">
+            <canvas data-scene="moonbells" data-crop="999.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Tie a ribbon round the night and wait for it to ring.</p>
+          </section>
+          <section class="face rear plate" data-name="The Sleeper">
+            <canvas data-scene="sleeper" data-crop="53 0 1016 1402" role="img" aria-label="A full moon asleep in a red velvet cap, gold stars hanging around it"></canvas>
+            <h3><small>Rest</small>The Sleeper</h3>
+          </section>
+        </div>
+
+        <!-- leaf 7: pages 13 and 14 -->
+        <div class="leaf">
+          <section class="face story" data-name="The moon takes a night off">
+            <p class="kicker">Rest</p>
+            <h3>The moon takes a night off</h3>
+            <p class="stand">A velvet cap, closed eyes and a bell that rings if it snores.</p>
+            <p class="body">Not every evening has to be an occasion. Cancel one thing. Put on the wool socks, eat dinner from a bowl and let the post wait. The year will manage without you.</p>
+            <p class="pull">Rest is also a tradition.</p>
+            <footer><span>NOËL</span><b>13</b></footer>
+          </section>
+          <section class="face rear plate spread" data-name="First Snow">
+            <canvas data-scene="cloud" data-crop="191 0 808.7 1116" role="img" aria-label="A single cloud carrying a small fir, gold stars swinging beneath it as snow falls"></canvas>
+            <h3><small>Quiet</small>First Snow</h3>
+          </section>
+        </div>
+
+        <!-- leaf 8: pages 15 and 16 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="First Snow">
+            <canvas data-scene="cloud" data-crop="999.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">One cloud, one fir and nothing else to do.</p>
+          </section>
+          <section class="face rear plate high" data-name="The Ladder">
+            <canvas data-scene="ladder" data-crop="53 0 1016 1402" role="img" aria-label="A golden ladder rising from pink sand to a cloud with trees and mushrooms"></canvas>
+            <h3><small>Climb</small>The<br>Ladder</h3>
+          </section>
+        </div>
+
+        <!-- leaf 9: pages 17 and 18 -->
+        <div class="leaf">
+          <section class="face story" data-name="Go up and see">
+            <p class="kicker">Climb</p>
+            <h3>Go up and see</h3>
+            <p class="stand">Three trees, a few mushrooms and a ladder that starts in the sand.</p>
+            <p class="body">Some wishes sit a little higher than you can reach. Take the first rung anyway: ring the friend, book the train, buy the paint. The view changes long before you arrive.</p>
+            <p class="pull">One rung is enough today.</p>
+            <footer><span>NOËL</span><b>17</b></footer>
+          </section>
+          <section class="face rear plate spread" data-name="Night Village">
+            <canvas data-scene="moonvillage" data-crop="190 0 808.7 1116" role="img" aria-label="A small snowy village resting inside a crescent moon at night"></canvas>
+            <h3><small>Home</small>Night Village</h3>
+          </section>
+        </div>
+
+        <!-- leaf 10: pages 19 and 20 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="Night Village">
+            <canvas data-scene="moonvillage" data-crop="998.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Three houses, one tree and every window awake.</p>
+          </section>
+          <section class="face rear plate" data-name="Upside Down">
+            <canvas data-scene="fall" data-crop="53 0 1016 1402" role="img" aria-label="A decorated tree hanging from the clouds above a snowy valley, ornaments floating down"></canvas>
+            <h3><small>Wonder</small>Upside Down</h3>
+          </section>
+        </div>
+
+        <!-- leaf 11: pages 21 and 22 -->
+        <div class="leaf">
+          <section class="face story" data-name="Let something be upside down">
+            <p class="kicker">Wonder</p>
+            <h3>Let something be upside down</h3>
+            <p class="stand">A fir that grows from the clouds and lets go of its ornaments one at a time.</p>
+            <p class="body">Tradition is a good servant and a poor master. Eat breakfast for supper, hang the star at the bottom, give the presents on a Tuesday. Keep what makes you laugh.</p>
+            <p class="pull">Do it your own way.</p>
+            <footer><span>NOËL</span><b>21</b></footer>
+          </section>
+          <section class="face rear plate spread high" data-name="The Hanging Fir">
+            <canvas data-scene="hanging" data-crop="191 0 808.7 1116" role="img" aria-label="A huge decorated fir hanging upside down from a pastel sky, over a cabin and a ladder"></canvas>
+            <h3><small>Wonder</small>The Hanging Fir</h3>
+          </section>
+        </div>
+
+        <!-- leaf 12: pages 23 and 24 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="The Hanging Fir">
+            <canvas data-scene="hanging" data-crop="999.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Someone left a ladder, in case you want to reach the star.</p>
+          </section>
+          <section class="face rear plate" data-name="Little Planet">
+            <canvas data-scene="planet" data-crop="53 0 1016 1402" role="img" aria-label="A moon with a decorated tree on top, circled by toys on gold rings"></canvas>
+            <h3><small>Play</small>Little Planet</h3>
+          </section>
+        </div>
+
+        <!-- leaf 13: pages 25 and 26 -->
+        <div class="leaf">
+          <section class="face story" data-name="Round and round we go">
+            <p class="kicker">Play</p>
+            <h3>Round and round we go</h3>
+            <p class="stand">A nutcracker, a rocking horse and a moon that sleeps through all of it.</p>
+            <p class="body">Every December brings the same characters back to the shelf. Let a child decide where they stand this year. The horse may end up beside the soup. It is a fine place for a horse.</p>
+            <p class="pull">Play before you tidy.</p>
+            <footer><span>NOËL</span><b>25</b></footer>
+          </section>
+          <section class="face rear plate spread" data-name="Toy Rings">
+            <canvas data-scene="rings" data-crop="211 0 808.7 1116" role="img" aria-label="A painted bauble circled by gold rings carrying toy trains and presents"></canvas>
+            <h3><small>Play</small>Toy Rings</h3>
+          </section>
+        </div>
+
+        <!-- leaf 14: pages 27 and 28 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="Toy Rings">
+            <canvas data-scene="rings" data-crop="1019.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Two trains and a few parcels, going round until morning.</p>
+          </section>
+          <section class="face rear plate" data-name="The Road">
+            <canvas data-scene="road" data-crop="53 0 1016 1402" role="img" aria-label="A red velvet ribbon winding across the snow from tree to tree towards the moon"></canvas>
+            <h3><small>Walking</small>The Road</h3>
+          </section>
+        </div>
+
+        <!-- leaf 15: pages 29 and 30 -->
+        <div class="leaf">
+          <section class="face story" data-name="Follow the red ribbon">
+            <p class="kicker">Walking</p>
+            <h3>Follow the red ribbon</h3>
+            <p class="stand">Velvet across the snow, from this tree to the farthest one.</p>
+            <p class="body">The walk is the part we forget to enjoy. Go the long way to the shops, count the windows with candles and stop at the one with music. You will still arrive.</p>
+            <p class="pull">Take the long way home.</p>
+            <footer><span>NOËL</span><b>29</b></footer>
+          </section>
+          <section class="face rear plate spread" data-name="Red Ribbon">
+            <canvas data-scene="ribbon" data-crop="191 0 808.7 1116" role="img" aria-label="A red velvet ribbon winding over the snow between small lit trees at dusk"></canvas>
+            <h3><small>Walking</small>Red Ribbon</h3>
+          </section>
+        </div>
+
+        <!-- leaf 16: pages 31 and 32 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="Red Ribbon">
+            <canvas data-scene="ribbon" data-crop="999.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">It passes the little trees and does not say where it ends.</p>
+          </section>
+          <section class="face rear plate high" data-name="Snow on High">
+            <canvas data-scene="snowcloud" data-crop="53 0 1016 1402" role="img" aria-label="A snow globe with a tree inside, tied with a red bow to a cloud"></canvas>
+            <h3><small>Keep</small>Snow on<br>High</h3>
+          </section>
+        </div>
+
+        <!-- leaf 17: pages 33 and 34 -->
+        <div class="leaf">
+          <section class="face story" data-name="A winter you can hold">
+            <p class="kicker">Keep</p>
+            <h3>A winter you can hold</h3>
+            <p class="stand">One globe, one cloud and a velvet bow to keep them together.</p>
+            <p class="body">Shake it and wait. The snow takes its time coming down, and for half a minute nothing else is asked of you. Keep one such thing where you can reach it.</p>
+            <p class="pull">Let it settle.</p>
+            <footer><span>NOËL</span><b>33</b></footer>
+          </section>
+          <section class="face rear plate spread" data-name="The Thaw">
+            <canvas data-scene="desert" data-crop="383 0 808.7 1116" role="img" aria-label="A decorated tree melting into a green pool in a pink desert"></canvas>
+            <h3><small>Dream</small>The Thaw</h3>
+          </section>
+        </div>
+
+        <!-- leaf 18: pages 35 and 36 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="The Thaw">
+            <canvas data-scene="desert" data-crop="1191.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Even a melting tree keeps its ornaments on.</p>
+          </section>
+          <section class="face rear plate" data-name="The Chandelier">
+            <canvas data-scene="chandelier" data-crop="53 0 1016 1402" role="img" aria-label="A chandelier made from a cloud, with five candles, a red bow and hanging ornaments"></canvas>
+            <h3><small>Light</small>The Chandelier</h3>
+          </section>
+        </div>
+
+        <!-- leaf 19: pages 37 and 38 -->
+        <div class="leaf">
+          <section class="face story" data-name="Light the table from a cloud">
+            <p class="kicker">Light</p>
+            <h3>Light the table from a cloud</h3>
+            <p class="stand">Five candles, a red bow and a bell that waits for supper.</p>
+            <p class="body">Switch off the ceiling lamp. A few candles at different heights, something to catch them and bread within reach are all a room needs. People speak more softly, and stay longer.</p>
+            <p class="pull">Dinner can take all night.</p>
+            <footer><span>NOËL</span><b>37</b></footer>
+          </section>
+          <section class="face rear plate spread" data-name="Star Rain">
+            <canvas data-scene="starcloud" data-crop="191 0 808.7 1116" role="img" aria-label="A cloud holding a crescent moon and raining stars onto a small tree"></canvas>
+            <h3><small>Wish</small>Star Rain</h3>
+          </section>
+        </div>
+
+        <!-- leaf 20: pages 39 and 40 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="Star Rain">
+            <canvas data-scene="starcloud" data-crop="999.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Make a wish for each one that reaches the tree.</p>
+          </section>
+          <section class="face rear plate spread" data-name="Open It">
+            <canvas data-scene="giftbox" data-crop="145 0 808.7 1116" role="img" aria-label="An open red gift box with a snowy landscape and a lit tree inside"></canvas>
+            <h3><small>Giving</small>Open It</h3>
+          </section>
+        </div>
+
+        <!-- leaf 21: pages 41 and 42 -->
+        <div class="leaf">
+          <section class="face plate spread" data-name="Open It">
+            <canvas data-scene="giftbox" data-crop="953.7 0 808.7 1116" aria-hidden="true"></canvas>
+            <p class="note">Inside the box, a whole winter was waiting.</p>
+          </section>
+          <section class="face rear plate" data-name="The Candle">
+            <canvas data-scene="candle" data-crop="53 0 1016 1402" role="img" aria-label="A floating candle whose flame holds a tiny tree, above a frozen lake"></canvas>
+            <h3><small>Kitchen</small>The Candle</h3>
+          </section>
+        </div>
+
+        <!-- leaf 22: pages 43 and 44 -->
+        <div class="leaf">
+          <section class="face recipe" data-name="Thick winter cocoa">
+            <p class="kicker">Kitchen — for two</p>
+            <h3>Thick winter cocoa</h3>
+            <ul>
+              <li><b>500 ml</b> whole milk</li>
+              <li><b>100 g</b> dark chocolate, chopped</li>
+              <li><b>1 tbsp</b> cocoa powder</li>
+              <li><b>1 tbsp</b> brown sugar</li>
+              <li><b>a pinch</b> of cinnamon and salt</li>
+            </ul>
+            <ol>
+              <li>Warm the milk with the cocoa, sugar, cinnamon and salt.</li>
+              <li>Off the heat, whisk in the chocolate until glossy.</li>
+              <li>Stir over a low flame for a minute. Pour, and add gingerbread.</li>
+            </ol>
+            <footer><span>NOËL</span><b>43</b></footer>
+          </section>
+          <section class="face rear plate" data-name="The Orbit">
+            <canvas data-scene="orbit" data-crop="53 0 1016 1402" role="img" aria-label="An ornament circled by gold rings carrying a rocking horse, a nutcracker and other toys"></canvas>
+            <h3><small>Sound</small>The Orbit</h3>
+          </section>
+        </div>
+
+        <!-- leaf 23: pages 45 and 46 -->
+        <div class="leaf">
+          <section class="face tracks" data-name="Side A">
+            <p class="kicker">Sound</p>
+            <h3>Side A, for a snowy night</h3>
+            <ol>
+              <li><b>Silent Night</b><i>Franz Gruber, 1818</i></li>
+              <li><b>Carol of the Bells</b><i>Mykola Leontovych</i></li>
+              <li><b>The First Noel</b><i>English carol</i></li>
+              <li><b>O Tannenbaum</b><i>German song</i></li>
+              <li><b>Deck the Halls</b><i>Welsh melody</i></li>
+              <li><b>Jingle Bells</b><i>James Pierpont, 1857</i></li>
+            </ol>
+            <footer><span>NOËL</span><b>45</b></footer>
+          </section>
+          <section class="face rear plate" data-name="The Globe">
+            <canvas data-scene="globe" data-crop="53 0 1016 1402" role="img" aria-label="A moon-like glass ornament with a snowing tree and presents inside"></canvas>
+            <h3><small>Giving</small>The Globe</h3>
+          </section>
+        </div>
+
+        <!-- leaf 24: pages 47 and 48 -->
+        <div class="leaf">
+          <section class="face gifts" data-name="Six small gifts">
+            <p class="kicker">Giving</p>
+            <h3>Six small gifts, well chosen</h3>
+            <ol>
+              <li>A paperback with a note on the first page.</li>
+              <li>A tin of biscuits, only a little burnt.</li>
+              <li>A second-hand record with a stranger’s name on it.</li>
+              <li>Wool socks in an unreasonable red.</li>
+              <li>A candle that smells of the forest.</li>
+              <li>One whole afternoon, undivided.</li>
+            </ol>
+            <footer><span>NOËL</span><b>47</b></footer>
+          </section>
+          <section class="face rear plate" data-name="The Door">
+            <canvas data-scene="door" data-crop="53 0 1016 1402" role="img" aria-label="The red door standing open onto the stars"></canvas>
+            <h3><small>Advent</small>The Door</h3>
+          </section>
+        </div>
+
+        <!-- leaf 25: pages 49 and 50 -->
+        <div class="leaf">
+          <section class="face advent" data-name="Twenty-four small things">
+            <p class="kicker">Advent</p>
+            <h3>Twenty-four small things</h3>
+            <div class="doors" id="doors"></div>
+            <p class="thing" id="thing" aria-live="polite">Open a door.</p>
+            <footer><span>NOËL</span><b>49</b></footer>
+          </section>
+          <section class="face rear outside" data-name="Back cover">
+            <strong>NOËL</strong>
+            <canvas data-scene="sleeper" data-crop="230 150 740 740" data-ratio="1" role="img" aria-label="The moon asleep"></canvas>
+            <span>December 2026</span>
+            <i class="barcode" aria-hidden="true"></i>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pend">
+    <div id="string"></div>
+    <div id="orn">
+      <div class="glass" id="g-lullaby"><canvas width="540" height="630"></canvas></div>
+      <div class="glass" id="g-sleeper"><canvas width="540" height="630"></canvas></div>
+      <div class="glass" id="g-candle"><canvas width="540" height="630"></canvas></div>
+      <div class="glass" id="g-village"><canvas width="540" height="630"></canvas></div>
+      <canvas id="snow" width="540" height="630"></canvas>
+      <svg id="bow" viewBox="0 0 540 630" aria-hidden="true">
+        <g fill="#a90f2d">
+          <path d="M268 22C232-14 188-8 193 20s46 26 75 8z"/>
+          <path d="M272 22C308-14 352-8 347 20s-46 26-75 8z"/>
+          <path d="M263 28C246 52 231 74 217 100l17-5 8 16c9-30 20-56 30-80z"/>
+          <path d="M277 28C294 52 309 74 323 100l-17-5-8 16c-9-30-20-56-30-80z"/>
+          <ellipse cx="270" cy="24" rx="13" ry="11" fill="#7d0820"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+
+  <div id="cap" aria-hidden="true"><p class="cap-kicker"></p><p class="cap-title"></p><p class="cap-note"></p></div>
+
+  <div id="hint"><span>Scroll</span> ↓</div>
+  <nav id="pager" aria-label="Pages">
+    <button id="prev" aria-label="Previous page">←</button>
+    <p id="where" aria-live="polite"><span id="whereName">Cover</span><small id="whereNum"></small></p>
+    <button id="next" aria-label="Next page">→</button>
+  </nav>
+  <div id="cursor"></div>
+</main>
+<div id="track" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- bauble silhouette in the 540x630 art space -->
+    <clipPath id="bauble" clipPathUnits="objectBoundingBox">
+      <path transform="scale(0.0018519,0.0015873)" d="M270 98a262 262 0 1 1-.1 0zM221 52q2-9 14-9h72q13 0 15 9l3 40q-6 8-13 2q-8 10-17 0q-9 11-18 0q-9 10-18 0q-10 10-18-1q-9 8-20-1zM226 90h92v20h-92zM270 0a24 24 0 1 1-.1 0zm0 9a15 15 0 1 0 .1 0z" clip-rule="evenodd"/>
+    </clipPath>
+  </defs>
+</svg>
+<script src="scene.js"></script>
+<script src="cherry.js"></script>
+<script src="parts.js"></script>
+<script src="dream.js"></script>
+<script src="gate.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

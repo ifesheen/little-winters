@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>board</title>
+<style>
+  * { margin: 0; padding: 0; }
+  body { width: 1800px; height: 880px; background: #201c1e; position: relative; overflow: hidden; }
+  iframe { position: absolute; border: 0; transform-origin: 0 0; }
+  #wide { width: 1440px; height: 900px; left: 20px; top: 20px; transform: scale(.9333); }
+  #phone { width: 390px; height: 844px; left: 1384px; top: 20px; transform: scale(.9953); }
+</style>
+<iframe id="wide"></iframe>
+<iframe id="phone"></iframe>
+<script>
+  const d = new URLSearchParams(location.search).get('d') || 'a';
+  wide.src = phone.src = 'index.html?d=' + d;
+</script>

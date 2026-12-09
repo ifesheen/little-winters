@@ -1,0 +1,1 @@
+window.NEW_WORKS = [];

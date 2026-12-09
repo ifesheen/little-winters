@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Feshi's Advent Street</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Cormorant+Garamond:wght@700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="backdrop"></div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<main id="page">
+  <header>
+    <p class="hand">from Feshi, to you</p>
+    <h1>Advent Street</h1>
+    <p class="sub">Twenty-four little windows for my friends. Open any one.</p>
+  </header>
+  <div id="art"><img src="house.webp" alt="A snowy pink street with 24 advent windows around a Christmas tree" width="1024" height="1536"></div>
+  <aside>
+    <p id="count"></p>
+    <div id="meter"><i></i></div>
+    <button id="surprise">Surprise me</button>
+  </aside>
+</main>
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Advent window">
+  <div class="sheet">
+    <button id="close" aria-label="Close">✕</button>
+    <div class="stage-wrap"><div id="stage"></div><p id="hint" class="hand"></p></div>
+    <article id="info"></article>
+  </div>
+</div>
+<button id="sound" aria-label="Sound" aria-pressed="false">🔇</button>
+<script src="js/util.js"></script>
+<script src="js/geometry.js"></script>
+<script src="js/content.js"></script>
+<script src="js/toys.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

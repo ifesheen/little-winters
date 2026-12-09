@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Winters, design options</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,400&family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,400&family=Gloock&family=Newsreader:ital,opsz,wght@0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; overflow: hidden; }
+  body { font-family: var(--text); color: var(--ink); -webkit-font-smoothing: antialiased; font-variant-numeric: lining-nums; }
+  canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+  #snow { pointer-events: none; z-index: 3; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  header, .story, .shelf { position: fixed; z-index: 4; }
+  header { top: 28px; left: clamp(20px, 3.4vw, 52px); right: clamp(20px, 3.4vw, 52px); display: flex; justify-content: space-between; align-items: baseline; }
+  header h1 { font-family: var(--display); font-weight: var(--weight); font-size: clamp(22px, 2.2vw, 32px); }
+  header p { font-style: italic; font-size: 18px; opacity: .85; }
+  .story { left: clamp(20px, 3.4vw, 52px); top: 50%; transform: translateY(-50%); width: min(330px, 26vw); }
+  .story h2 { font-family: var(--display); font-weight: var(--weight); font-size: clamp(38px, 4.3vw, 66px); line-height: 1.02; text-wrap: balance; }
+  .story p { font-style: italic; font-size: 21px; line-height: 1.4; margin: 18px 0 28px; max-width: 26ch; opacity: .9; }
+  .go { padding: 14px 30px; border-radius: 999px; background: var(--btn); color: var(--btn-ink); font-size: 18px; box-shadow: 0 14px 34px var(--shadow); }
+  .shelf { right: clamp(14px, 2.6vw, 40px); top: 50%; transform: translateY(-50%); display: grid; grid-template-columns: repeat(2, 54px); gap: 14px; }
+  .shelf button { width: 54px; height: 54px; border-radius: 50%; background: center 35% / cover; box-shadow: 0 6px 16px var(--shadow), inset 0 0 10px rgba(255,255,255,.7); border: 1.5px solid var(--ring); transition: transform .2s; }
+  .shelf button:hover { transform: scale(1.1); }
+  .shelf button.here { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+  body.a { --ink: #fffaf1; --accent: #fff3da; --btn: #86101f; --btn-ink: #fff4e6; --shadow: rgba(30,54,64,.35); --ring: rgba(255,246,225,.8); --display: 'Fraunces', Georgia, serif; --text: 'Fraunces', Georgia, serif; --weight: 600; }
+  body.a header, body.a .story { text-shadow: 0 2px 18px rgba(42,70,82,.55); }
+  body.b { --ink: #fbe9c8; --accent: #f0cd86; --btn: linear-gradient(#f7dca0, #d3a255); --btn-ink: #4a080d; --shadow: rgba(20,0,0,.45); --ring: rgba(240,205,134,.7); --display: 'Bodoni Moda', Didot, serif; --text: 'Bodoni Moda', Didot, serif; --weight: 500; }
+  body.c { --ink: #6f0d1b; --accent: #8c1224; --btn: #86101f; --btn-ink: #fff6ee; --shadow: rgba(80,60,70,.24); --ring: #fff; --display: 'Gloock', Georgia, serif; --text: 'Newsreader', Georgia, serif; --weight: 400; }
+  body .go { text-shadow: none; }
+
+  @media (max-aspect-ratio: 1/1) {
+    header { top: calc(18px + env(safe-area-inset-top)); }
+    header p { font-size: 15px; }
+    .story { left: 0; right: 0; width: auto; top: auto; bottom: calc(86px + env(safe-area-inset-bottom)); transform: none; text-align: center; padding: 0 24px; }
+    .story h2 { font-size: 34px; }
+    .story p { font-size: 17px; margin: 8px auto 14px; }
+    .go { padding: 12px 26px; font-size: 16px; }
+    .shelf { left: 0; right: 0; top: auto; bottom: calc(16px + env(safe-area-inset-bottom)); transform: none; display: flex; gap: 10px; overflow-x: auto; padding: 6px 18px; scrollbar-width: none; }
+    .shelf button { flex: none; width: 46px; height: 46px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="scene"></canvas>
+<canvas id="snow"></canvas>
+<header><h1>Little Winters</h1><p>by Feshi</p></header>
+<section class="story">
+  <h2 id="title"></h2>
+  <p id="line"></p>
+  <button class="go" id="go">Step inside</button>
+</section>
+<nav class="shelf" id="shelf" aria-label="Winters"></nav>
+<script src="snow.js"></script>
+<script src="scene.js"></script>
+<script>
+(async function () {
+  const d = new URLSearchParams(location.search).get('d') || 'a';
+  document.body.className = d;
+  const worlds = [
+    ['ribbon', 'The red ribbon', 'One gold star pulls a velvet ribbon from world to world.'],
+    ['paris', 'A window in Paris', 'Cocoa, a gramophone and snow on the other side of the glass.'],
+    ['moon', 'The sleeping moon', 'The moon put on a Santa hat and dozed off before midnight.'],
+    ['door', 'The door in the snow', 'A red door stands alone, with a whole night behind it.'],
+    ['reindeer', 'The tired reindeer', 'Antlers full of ornaments and no energy left.'],
+    ['clouds', 'Cloud country', 'Gifts and candles tied to clouds with velvet ribbon.'],
+    ['upside', 'The upside-down winter', 'December, the way a dream remembers it.'],
+    ['noel', 'NOËL, the magazine', 'A December journal you turn page by page.'],
+    ['tree', 'My little tree', 'Decorate your own tree and hang your wishes on it.'],
+    ['advent', 'Behind the doors', 'A surprise behind every door.']
+  ];
+  const portrait = () => innerWidth <= innerHeight;
+  const hang = (W, H, PW, PH) => {
+    const s = portrait() ? Math.min(W * 1.28 / PW, H * .72 / PH) : H * 1.02 / PH;
+    return { s, x: (W - PW * s) / 2, y: 0 };
+  };
+  const float = (W, H, PW, PH) => {
+    const s = portrait() ? Math.min(W * 1.22 / PW, H * .66 / PH) : H * .98 / PH;
+    return { s, x: (W - PW * s) / 2, y: portrait() ? H * .085 : H * .03 };
+  };
+  const cloudGeo = { photo: 'cloud.webp', cx: 557, cy: 443, r: 259, floor: 614, place: float, bob: 7, coolSky: true, driftShade: 'rgba(238,222,200,1)' };
+  const specs = {
+    a: cloudGeo,
+    b: { photo: 'moon.webp', cx: 560, cy: 636, r: 331, floor: 896, place: hang, dunes: 1085, dunesFloor: '#58070b', ribbon: true, driftShade: 'rgba(226,190,146,1)' },
+    c: { ...cloudGeo, cut: true, keep: (x, y) => {
+           const box = (x0, y0, x1, y1) => x > x0 && x < x1 && y > y0 && y < y1;
+           return box(70, 500, 1050, 962) || box(300, 962, 800, 1240) || box(760, 80, 900, 232) || box(195, 305, 262, 375) || box(105, 505, 160, 565) || box(905, 375, 975, 445);
+         },
+         sky: [[0, '#b9bfca'], [.45, '#dedde2'], [.75, '#f3efec'], [1, '#fbf8f5']] }
+  };
+  const scene = await Scene(document.getElementById('scene'), specs[d]);
+  const snow = Snow(document.getElementById('snow'));
+
+  const shelf = document.getElementById('shelf');
+  shelf.innerHTML = worlds.map((w, i) => `<button type="button" data-i="${i}" aria-label="${w[1]}" style="background-image:url('../art/${w[0]}/${w[0] === 'tree' ? 3 : 1}-s.jpg')"></button>`).join('');
+  let cur = { a: 0, b: 2, c: 1 }[d];
+  function pick(i) {
+    cur = (i + worlds.length) % worlds.length;
+    const [id, title, line] = worlds[cur];
+    document.getElementById('title').textContent = title;
+    document.getElementById('line').textContent = line;
+    [...shelf.children].forEach((b, k) => b.classList.toggle('here', k === cur));
+    scene.setArt(`../art/${id}/1.jpg`);
+    scene.shake();
+  }
+  shelf.onclick = e => { const b = e.target.closest('button'); if (b) pick(+b.dataset.i); };
+  document.getElementById('scene').addEventListener('click', e => { if (scene.inGlass(e.clientX, e.clientY)) { snow.gust(180); pick(cur + 1); } });
+  document.getElementById('go').onclick = () => { snow.gust(220); scene.shake(); };
+  pick(cur);
+})();
+</script>
+</body>
+</html>

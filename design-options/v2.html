@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<base href="../">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Little Winters: three directions</title>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;0,6..96,800;1,6..96,500&family=Jost:wght@400;500;600&family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Pinyon+Script&family=Marcellus&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body { font-variant-numeric: lining-nums; -webkit-font-smoothing: antialiased; }
+#snowfall { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 8; }
+#glass { display: block; aspect-ratio: 980 / 1100; filter: drop-shadow(0 26px 30px rgba(38,62,74,.26)); }
+button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; }
+svg { width: 1em; height: 1em; fill: currentColor; vertical-align: -.12em; }
+.only { display: none !important; }
+
+/* ================= 1. winter cover ================= */
+body.d1 { background: linear-gradient(#7f9aa8, #a9bcc2 62%, #d9d5cc); color: #fdf6ea; font: 400 16px/1.5 "Jost", sans-serif; }
+.d1 .p1 { display: block !important; }
+.d1 .mast { position: absolute; top: 3vh; left: 0; right: 0; text-align: center; font: 800 13.6vw/.9 "Bodoni Moda", serif; letter-spacing: -.025em; white-space: nowrap; z-index: 1; }
+.d1 .by { position: absolute; top: calc(3vh + 13vw); right: 3.4vw; font: italic 500 19px "Bodoni Moda", serif; z-index: 2; }
+.d1 #glass { position: absolute; z-index: 3; width: min(60vh, 40vw); left: calc(50% - min(30vh, 20vw)); top: 22vh; }
+.d1 .contents { position: absolute; left: 3.4vw; bottom: 5vh; width: 250px; z-index: 4; list-style: none; color: #2b2024; }
+.d1 .contents li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; border-top: 1px solid rgba(43,32,36,.3); padding: 3.5px 0; font-size: 14px; }
+.d1 .contents li span:last-child { font-family: "Bodoni Moda", serif; }
+.d1 .contents li.zz { color: rgba(43,32,36,.55); }
+.d1 .contents li.here { color: #8a0f20; font-weight: 600; }
+.d1 .story { position: absolute; right: 3.4vw; bottom: 5vh; width: min(310px, 25vw); z-index: 4; color: #2b2024; }
+.d1 .story h2 { font: italic 500 clamp(30px, 3.2vw, 48px)/1.04 "Bodoni Moda", serif; color: #6f0a18; }
+.d1 .story p { margin: 12px 0 18px; font-size: 17px; }
+.d1 .go { background: #7c0c1c; color: #fdf6ea; padding: 14px 30px; font-weight: 500; font-size: 16px; }
+.d1 .meta { margin-top: 14px; font-size: 14px; }
+
+/* ================= 2. toy box ================= */
+body.d2 { background: linear-gradient(#8ecbe8, #c4e6f4 58%, #fdf0e4); color: #3a2230; font: 700 16px/1.4 "Nunito", sans-serif; }
+.d2 .p2 { display: flex !important; }
+.d2 .hill { display: block !important; position: absolute; border-radius: 50%; background: #fff; }
+.d2 .hill.a { width: 80vw; height: 44vh; left: -22vw; bottom: -24vh; }
+.d2 .hill.b { width: 90vw; height: 50vh; right: -30vw; bottom: -30vh; background: #f2f8fc; }
+.pill { background: #fff; border-radius: 999px; box-shadow: 0 5px 0 rgba(58,90,120,.22); display: flex; align-items: center; gap: 10px; padding: 9px 18px; min-height: 48px; }
+.d2 .hud { position: absolute; top: 20px; left: 22px; right: 22px; justify-content: space-between; align-items: center; z-index: 4; gap: 14px; }
+.d2 .logo { font: 700 25px "Fredoka", sans-serif; color: #c8162f; }
+.d2 .bar { width: 230px; height: 14px; border-radius: 99px; background: #e3eef5; overflow: hidden; }
+.d2 .bar i { display: block; width: 25%; height: 100%; background: linear-gradient(#ffd45c, #f5a623); border-radius: 99px; }
+.d2 .right { display: flex; gap: 12px; }
+.d2 .star { color: #f5a623; font-size: 20px; }
+.d2 #glass { position: absolute; z-index: 2; width: min(64vh, 44vw); left: calc(50% - min(32vh, 22vw)); top: 9vh; }
+.d2 .mission { position: absolute; z-index: 4; left: 4vw; top: 50%; translate: 0 -58%; width: min(320px, 25vw); background: #fff; border-radius: 30px; padding: 26px 26px 28px; box-shadow: 0 8px 0 rgba(58,90,120,.2); flex-direction: column; align-items: flex-start; }
+.d2 .mission h2 { font: 700 clamp(28px, 2.6vw, 40px)/1.05 "Fredoka", sans-serif; color: #c8162f; }
+.d2 .mission p { margin: 10px 0 20px; }
+.d2 .go { background: #e0233b; color: #fff; border-radius: 99px; font: 600 21px "Fredoka", sans-serif; padding: 14px 40px; box-shadow: 0 7px 0 #9d0f23; }
+.d2 .reward { position: absolute; z-index: 4; right: 4vw; top: 50%; translate: 0 -58%; width: min(250px, 20vw); background: #fff6d8; border-radius: 30px; padding: 22px; box-shadow: 0 8px 0 rgba(150,110,20,.22); flex-direction: column; gap: 10px; text-align: center; align-items: center; }
+.d2 .reward b { font: 600 20px/1.2 "Fredoka", sans-serif; }
+.d2 .reward .dots { display: flex; gap: 6px; font-size: 30px; color: #f5a623; }
+.d2 .reward .dots svg.off { color: #eadcae; }
+.d2 .tray { position: absolute; z-index: 5; left: 50%; translate: -50% 0; bottom: 18px; gap: 9px; background: #fff; padding: 12px; border-radius: 28px; box-shadow: 0 8px 0 rgba(58,90,120,.2); max-width: calc(100% - 32px); overflow: hidden; }
+.d2 .slot { flex: none; width: 66px; height: 66px; border-radius: 18px; background: #e3eef5 center/cover; display: grid; place-items: center; font: 700 24px "Fredoka", sans-serif; color: #8fb0c6; }
+.d2 .slot.here { outline: 5px solid #f5a623; outline-offset: -1px; }
+
+/* ================= 3. velvet advent ================= */
+body.d3 { background: linear-gradient(#6f8996, #9db1b8 70%, #cdd0cc); color: #fbf0da; font: 400 17px/1.5 "Marcellus", serif; }
+.d3 .p3 { display: flex !important; }
+.d3 .velvet { position: absolute; z-index: 5; left: 0; top: 0; bottom: 0; width: max(340px, 31vw); flex-direction: column; padding: 24px 34px 30px; background: radial-gradient(120% 70% at 30% 18%, #9a1527, #6a0916 55%, #44040d); box-shadow: 14px 0 40px rgba(30,20,30,.35); }
+.d3 .velvet::after { content: ""; position: absolute; inset: 12px; border: 1px solid rgba(232,198,128,.7); pointer-events: none; }
+.d3 .brand { font: 400 clamp(46px, 4.4vw, 68px)/1.1 "Pinyon Script", cursive; color: #f0d294; text-align: center; white-space: nowrap; }
+.d3 .sub { text-align: center; font-size: 15px; margin-bottom: 18px; color: rgba(251,240,218,.85); }
+.d3 .doors { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr); gap: 11px; }
+.d3 .door { position: relative; border: 1px solid #d9b46a; border-radius: 99px 99px 6px 6px; display: grid; place-items: center; font: 400 27px "Marcellus", serif; color: #f0d294; background: rgba(0,0,0,.14) center/cover; box-shadow: inset 0 0 0 3px rgba(68,4,13,.7); }
+.d3 .door.here { border-width: 2px; border-color: #ffe7b0; box-shadow: inset 0 0 0 3px #6a0916, 0 0 22px rgba(255,214,140,.7); }
+.d3 #glass { position: absolute; z-index: 2; width: min(66vh, 40vw); left: calc(max(340px, 31vw) + (100% - max(340px, 31vw)) * .5 - min(33vh, 20vw)); top: 1vh; }
+.d3 .story { position: absolute; z-index: 4; left: max(340px, 31vw); right: 0; bottom: 3vh; flex-direction: column; align-items: center; text-align: center; padding: 0 20px; text-shadow: 0 2px 16px rgba(36,56,66,.65); }
+.d3 .story h2 { font: 400 clamp(48px, 5.4vw, 84px)/1 "Pinyon Script", cursive; }
+.d3 .story p { margin: 2px 0 14px; }
+.d3 .go { border: 1px solid #e8c680; outline: 1px solid #e8c680; outline-offset: 3px; background: #7c0c1c; color: #fbf0da; padding: 11px 34px; text-shadow: none; }
+.d3 .count { position: absolute; z-index: 4; right: 30px; top: 24px; display: block !important; text-shadow: 0 2px 12px rgba(36,56,66,.7); }
+
+/* ================= phones ================= */
+@media (max-aspect-ratio: 1/1) {
+  .d1 .mast { top: 14px; font-size: 25vw; line-height: .86; white-space: normal; }
+  .d1 .by { display: none !important; }
+  .d1 #glass { width: 98vw; left: 1vw; top: 20vh; }
+  .d1 .story { left: 20px; right: 20px; width: auto; bottom: 74px; text-align: center; }
+  .d1 .story h2 { font-size: 30px; }
+  .d1 .story p { margin: 6px 0 12px; font-size: 15px; }
+  .d1 .meta { display: none; }
+  .d1 .contents { left: 0; right: 0; width: auto; bottom: 14px; display: flex !important; justify-content: space-between; padding: 0 18px; }
+  .d1 .contents li { border: 0; border-top: 2px solid rgba(43,32,36,.25); padding: 6px 1px 0; }
+  .d1 .contents li span:first-child { display: none; }
+  .d1 .contents li.here { border-color: #8a0f20; }
+
+  .d2 .hud { top: 12px; left: 12px; right: 12px; flex-wrap: wrap; }
+  .d2 .logo { font-size: 19px; }
+  .d2 .pill { padding: 6px 13px; min-height: 42px; }
+  .d2 .progress { order: 3; width: 100%; justify-content: center; }
+  .d2 .sound { display: none; }
+  .d2 #glass { width: 94vw; left: 3vw; top: 14vh; }
+  .d2 .reward { display: none !important; }
+  .d2 .mission { left: 14px; right: 14px; width: auto; top: auto; translate: none; bottom: 100px; align-items: center; text-align: center; padding: 14px 16px 18px; border-radius: 24px; }
+  .d2 .mission h2 { font-size: 24px; }
+  .d2 .mission p { margin: 4px 0 12px; font-size: 14px; }
+  .d2 .go { font-size: 18px; padding: 10px 32px; }
+  .d2 .tray { bottom: 14px; width: calc(100% - 28px); padding: 9px; justify-content: flex-start; }
+  .d2 .slot { width: 52px; height: 52px; border-radius: 15px; }
+
+  .d3 .velvet { top: auto; right: 0; width: auto; height: 31vh; padding: 20px 22px 22px; box-shadow: 0 -12px 30px rgba(30,20,30,.35); }
+  .d3 .brand, .d3 .sub { display: none; }
+  .d3 .doors { grid-template-columns: repeat(6, 1fr); grid-template-rows: repeat(2, 1fr); gap: 8px; }
+  .d3 .door { font-size: 18px; }
+  .d3 #glass { width: min(92vw, 44vh); left: calc(50% - min(46vw, 22vh)); top: 58px; }
+  .d3 .story { left: 0; bottom: calc(31vh + 8px); }
+  .d3 .story h2 { font-size: 46px; }
+  .d3 .story p { display: none; }
+  .d3 .count { display: none !important; }
+  .d3 .top3 { display: block !important; }
+}
+.top3 { display: none; position: absolute; z-index: 4; top: 8px; left: 0; right: 0; text-align: center; font: 400 38px "Pinyon Script", cursive; text-shadow: 0 2px 12px rgba(36,56,66,.7); }
+</style>
+</head>
+<body>
+  <i class="hill a only"></i><i class="hill b only"></i>
+
+  <!-- 1 -->
+  <div class="mast only p1">Little Winters</div>
+  <div class="by only p1">by Feshi</div>
+  <ol class="contents only p1" id="contents"></ol>
+  <section class="story only p1">
+    <h2>The door in the snow</h2>
+    <p>A red door stands alone in the dunes, with a whole night behind it.</p>
+    <button class="go">Step inside</button>
+    <div class="meta">3 of 12 winters awake</div>
+  </section>
+
+  <!-- 2 -->
+  <header class="hud only p2">
+    <div class="pill logo">Little Winters</div>
+    <div class="pill progress"><span>3 of 12</span><div class="bar"><i></i></div></div>
+    <div class="right">
+      <div class="pill"><svg class="star"><use href="#star"/></svg> 2</div>
+      <button class="pill sound">Sound off</button>
+    </div>
+  </header>
+  <section class="mission only p2">
+    <h2>The door in the snow</h2>
+    <p>A red door stands alone in the dunes, with a whole night behind it.</p>
+    <button class="go">Step inside</button>
+  </section>
+  <aside class="reward only p2">
+    <b>2 more stars for golden snow</b>
+    <div class="dots"><svg><use href="#star"/></svg><svg><use href="#star"/></svg><svg class="off"><use href="#star"/></svg><svg class="off"><use href="#star"/></svg></div>
+  </aside>
+  <nav class="tray only p2" id="tray"></nav>
+
+  <!-- 3 -->
+  <aside class="velvet only p3">
+    <div class="brand">Little Winters</div>
+    <div class="sub">twelve winters by Feshi</div>
+    <div class="doors" id="doors"></div>
+  </aside>
+  <div class="top3">Little Winters</div>
+  <div class="count only p3">3 of 12 doors open</div>
+  <section class="story only p3">
+    <h2>The door in the snow</h2>
+    <p>A red door stands alone in the dunes, with a whole night behind it.</p>
+    <button class="go">Step inside</button>
+  </section>
+
+  <canvas id="glass"></canvas>
+  <canvas id="snowfall"></canvas>
+  <svg width="0" height="0" style="position:absolute"><symbol id="star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.6 7.2.8-5.4 4.9 1.5 7.1-6.3-3.6-6.3 3.6 1.5-7.1L1.8 9.2 9 8.4z"/></symbol></svg>
+
+  <script src="new-works.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/photo.js"></script>
+  <script src="js/snow.js"></script>
+  <script src="js/globe.js"></script>
+  <script>
+    document.body.className = 'd' + (new URLSearchParams(location.search).get('d') || 1);
+    const awake = new Set([0, 1, 6]);
+    const list = WORLDS.slice(0, 12);
+    document.getElementById('contents').innerHTML = list.map((w, i) => `<li class="${awake.has(i) ? '' : 'zz'} ${i === 0 ? 'here' : ''}"><span>${awake.has(i) ? w.title : 'Still asleep'}</span><span>${i + 1}</span></li>`).join('');
+    const tile = (w, i, cls) => `<div class="${cls} ${i === 0 ? 'here' : ''}"${awake.has(i) ? ` style="background-image:url('${w.thumb}')"` : ''}>${awake.has(i) ? '' : i + 1}</div>`;
+    document.getElementById('tray').innerHTML = list.map((w, i) => tile(w, i, 'slot')).join('');
+    document.getElementById('doors').innerHTML = list.map((w, i) => tile(w, i, 'door')).join('');
+    Snow(document.getElementById('snowfall'));
+    Globe.setArt('art/door/1.jpg');
+    Globe.state.target = Globe.state.reveal = 1;
+    let last = 0;
+    requestAnimationFrame(function loop(ms) {
+      Globe.render(ms / 1000, Math.min(.034, ms / 1000 - last));
+      last = ms / 1000;
+      requestAnimationFrame(loop);
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Advent Calendar Game</title>
+<meta name="description" content="A Christmas advent calendar with 24 doors and 24 little games. Win stars, fill the tree.">
+<style>
+:root{
+  --bg1:#08102a; --bg2:#1a2b58; --red:#d33a45; --red-d:#8f1f2b; --green:#2a8f5a; --green-d:#16573a;
+  --gold:#f6cf6a; --gold-d:#c98a1f; --cream:#fff5e1; --ink:#0b1330; --panel:rgba(255,255,255,.07);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  min-height:100vh; color:var(--cream); font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:radial-gradient(1200px 700px at 70% -10%,#2c4486 0,transparent 60%),linear-gradient(180deg,var(--bg2),var(--bg1) 70%);
+  background-attachment:fixed; overflow-x:hidden;
+}
+body.lock{overflow:hidden}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+header,main,footer{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding-inline:16px}
+header{padding-top:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+h1{margin:0;font:700 clamp(2rem,5vw,3.2rem)/1 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:var(--gold);text-shadow:0 2px 0 var(--red-d),0 8px 30px rgba(246,207,106,.35)}
+.sub{margin:.4rem 0 0;opacity:.8}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;background:var(--panel);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;color:inherit;font:inherit;font-size:.9rem;padding:7px 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:700}
+.chip{border:1px solid rgba(255,255,255,.18);background:var(--panel);color:inherit;font:inherit;font-size:.9rem;padding:8px 14px;border-radius:999px;cursor:pointer}
+.chip:hover{background:rgba(255,255,255,.14)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.stats{display:flex;gap:18px;margin:18px 0 6px;font-size:1.05rem}
+.stats b{color:var(--gold);font-size:1.25rem}
+main{display:grid;grid-template-columns:1fr 310px;gap:28px;padding-bottom:40px;align-items:start}
+.doors{display:grid;grid-template-columns:repeat(6,1fr);gap:12px}
+.door{position:relative;display:block;width:100%;aspect-ratio:3/4;padding:0;border:0;background:none;cursor:pointer;perspective:700px;color:inherit;font:inherit}
+.back{position:absolute;inset:0;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  background:radial-gradient(circle at 50% 38%,#fff6cf,var(--gold) 45%,var(--gold-d));box-shadow:inset 0 0 18px rgba(0,0,0,.35)}
+.back .gift{font-size:clamp(26px,4.6vw,40px);line-height:1}
+.back .st{color:var(--red-d);font-size:.8rem;letter-spacing:2px}
+.front{position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;transform-origin:left center;backface-visibility:hidden;
+  transition:transform .9s cubic-bezier(.2,.7,.2,1);border:2px solid rgba(255,255,255,.25);box-shadow:0 8px 18px rgba(0,0,0,.35),inset 0 0 0 1px rgba(0,0,0,.2)}
+.front::after{content:"";position:absolute;inset:7px;border:2px solid rgba(246,207,106,.55);border-radius:6px}
+.front .num{font:700 clamp(22px,4vw,34px)/1 Georgia,serif;color:var(--gold);text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.front .knob{position:absolute;right:11px;top:52%;width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 1px 2px rgba(0,0,0,.5)}
+.door[data-tone="0"] .front{background:linear-gradient(160deg,#e24b57,var(--red-d))}
+.door[data-tone="1"] .front{background:linear-gradient(160deg,#37a96f,var(--green-d))}
+.door[data-tone="2"] .front{background:linear-gradient(160deg,#4b66b8,#233466)}
+.door:not(.open):not(.locked):hover .front{transform:rotateY(-14deg)}
+.door.open .front{transform:rotateY(-118deg)}
+.door.locked{cursor:not-allowed}
+.door.locked .front{filter:saturate(.35) brightness(.65)}
+.door .lockico{position:absolute;left:9px;top:8px;font-size:.9rem;z-index:2;display:none}
+.door.locked .lockico{display:block}
+.door.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.treebox{background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:16px;position:sticky;top:16px;text-align:center}
+.treebox h2{margin:0 0 4px;font:700 1.2rem Georgia,serif;color:var(--gold)}
+.treebox p{margin:4px 0 0;font-size:.92rem;opacity:.85}
+#tree{width:100%;height:auto;display:block}
+#tree text{font-size:21px;text-anchor:middle;dominant-baseline:central}
+#tree .pop{animation:pop .7s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:center}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+#tree .starglow{filter:drop-shadow(0 0 8px #ffe28a)}
+.bar{height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden;margin-top:10px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--green),var(--gold));transition:width .6s}
+footer{padding-bottom:30px;font-size:.85rem;opacity:.7}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;background:var(--cream);color:var(--ink);padding:10px 18px;border-radius:999px;font-weight:600;
+  transition:.3s;z-index:30;pointer-events:none;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;background:rgba(4,8,22,.78);backdrop-filter:blur(4px);display:grid;place-items:center;padding:12px}
+.modal[hidden]{display:none}
+.panel{position:relative;width:100%;max-width:440px;max-height:94vh;overflow:auto;background:linear-gradient(180deg,#223566,#101c40);border:2px solid var(--gold);border-radius:20px;padding:20px 18px 18px;outline:0;box-shadow:0 20px 60px rgba(0,0,0,.6)}
+.panel h2{margin:0 36px 4px 0;font:700 1.35rem Georgia,serif;color:var(--gold)}
+.panel>p{margin:0 0 12px;opacity:.85;font-size:.95rem}
+.x{position:absolute;top:10px;right:10px;width:36px;height:36px;border-radius:50%;border:0;background:rgba(255,255,255,.12);color:inherit;font-size:1rem;cursor:pointer}
+.btn{border:0;border-radius:999px;padding:11px 24px;font:700 1rem system-ui,sans-serif;cursor:pointer;color:var(--ink);background:linear-gradient(180deg,#ffe08a,var(--gold-d));box-shadow:0 4px 0 #8a5a10}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 #8a5a10}
+.btn.ghost{background:rgba(255,255,255,.14);color:var(--cream);box-shadow:none}
+.hud{display:flex;justify-content:space-between;gap:10px;margin-bottom:8px;font-size:1rem}
+.hud b{color:var(--gold)}
+.gate{position:absolute;inset:0;display:grid;place-items:center;background:rgba(8,16,42,.7);border-radius:14px;z-index:3}
+.stagebox{position:relative}
+.result{text-align:center;padding:14px 4px 6px}
+.result .big{font-size:2.6rem;color:var(--gold);letter-spacing:6px;animation:pop .6s cubic-bezier(.3,1.6,.5,1)}
+.result h3{margin:6px 0;font:700 1.5rem Georgia,serif}
+.result p{margin:0 0 16px;opacity:.9}
+.result .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+/* catch */
+canvas{display:block;width:100%;max-width:340px;margin:0 auto;border-radius:14px;touch-action:none;background:linear-gradient(180deg,#14224f,#2a3f7e);cursor:ew-resize}
+/* memory */
+.mem{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.card{aspect-ratio:1;border:2px solid rgba(255,255,255,.3);border-radius:12px;font-size:clamp(24px,8vw,36px);cursor:pointer;color:var(--ink);
+  background:repeating-linear-gradient(45deg,var(--red) 0 8px,var(--red-d) 8px 16px);transition:transform .25s;display:grid;place-items:center}
+.card::before{content:"❄️";font-size:1.1rem;opacity:.85}
+.card.up,.card.ok{background:var(--cream);transform:rotateY(0)}
+.card.up::before,.card.ok::before{content:none}
+.card.ok{background:#cdeedb;border-color:var(--green)}
+/* tap */
+.holes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.hole{aspect-ratio:1;border-radius:50%;border:0;background:radial-gradient(circle at 50% 40%,#0b1330,#1d2d62);box-shadow:inset 0 6px 14px rgba(0,0,0,.6);font-size:clamp(34px,10vw,52px);cursor:pointer;color:inherit;display:grid;place-items:center}
+.hole.up{animation:rise .18s ease-out}
+@keyframes rise{from{transform:translateY(14px) scale(.6)}to{transform:none}}
+/* simon */
+.pads{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:300px;margin:6px auto}
+.pad{aspect-ratio:1;border:0;border-radius:50%;cursor:pointer;opacity:.38;transition:opacity .1s,transform .1s,box-shadow .1s}
+.pad.lit{opacity:1;transform:scale(1.05);box-shadow:0 0 34px 6px currentColor}
+.status{text-align:center;min-height:1.5em;margin:10px 0 0}
+/* scramble */
+.slots{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:10px 0 16px}
+.slot{width:34px;height:42px;border-bottom:3px solid var(--gold);display:grid;place-items:center;font:700 1.4rem Georgia,serif}
+.slots.bad{animation:shake .4s;color:#ff8d95}
+.slots.good{color:#8df0b4}
+.tiles{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}
+.tile{width:44px;height:50px;border:0;border-radius:10px;background:var(--cream);color:var(--ink);font:700 1.3rem Georgia,serif;cursor:pointer;box-shadow:0 3px 0 #b9a77e}
+.tile:disabled{opacity:.25;cursor:default}
+/* quiz */
+.q{font:700 1.15rem/1.35 Georgia,serif;margin:6px 0 14px}
+.ans{display:grid;gap:8px}
+.ans button{padding:12px 14px;border-radius:12px;border:2px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:inherit;font:inherit;text-align:left;cursor:pointer}
+.ans button:hover:not(:disabled){background:rgba(255,255,255,.18)}
+.ans button.right{background:#1f7a4d;border-color:#8df0b4}
+.ans button.wrong{background:#8f1f2b;border-color:#ff8d95}
+canvas.hit{animation:shake .3s}
+.tray{min-height:2.2rem;font-size:1.7rem;text-align:center;letter-spacing:4px}
+.meter{position:relative;height:46px;border-radius:12px;background:linear-gradient(90deg,#8f1f2b,#d97b2a,#8f1f2b);margin:10px 0;overflow:hidden}
+.zone{position:absolute;top:0;bottom:0;background:rgba(60,220,130,.8);border-inline:2px solid #fff}
+.needle{position:absolute;top:-2px;bottom:-2px;width:6px;margin-left:-3px;background:#fff;border-radius:3px;box-shadow:0 0 10px #fff}
+.joke{margin:0 0 12px;font-style:italic;opacity:.95;font-size:.95rem}
+.baron{margin:0 0 14px;padding:8px 12px;border-left:3px solid #7fd0ff;background:rgba(127,208,255,.12);border-radius:0 10px 10px 0;text-align:left;font-size:.92rem}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50;background:none;border-radius:0;max-width:none;cursor:auto}
+.door.fresh .back .gift{animation:pop .9s cubic-bezier(.3,1.8,.5,1)}
+.tw{animation:tw 1.4s ease-in-out infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.treebox svg{transition:filter 1s}
+.intro .panel{max-width:480px;text-align:center}
+.intro .panel h2{margin:0 0 8px;font-size:1.7rem}
+.intro .panel p{margin:0 0 12px;font-size:1rem;line-height:1.5}
+.intro .big{font-size:3rem;margin-bottom:4px}
+.finale{position:fixed;inset:0;z-index:40;background:radial-gradient(circle,rgba(20,34,79,.85),rgba(4,8,22,.95));display:grid;place-content:center;text-align:center;padding:20px;overflow:hidden}
+.finale h2{font:700 clamp(2rem,7vw,3.6rem) Georgia,serif;color:var(--gold);margin:60px 0 8px;text-shadow:0 0 30px rgba(246,207,106,.6)}
+.finale p{max-width:480px;margin:0 auto 20px;font-size:1.05rem}
+.fly{position:absolute;top:12%;left:-40%;font-size:clamp(2.4rem,8vw,4rem);white-space:nowrap;animation:fly 7s linear infinite}
+@keyframes fly{to{left:110%;top:4%}}
+@media (max-width:900px){
+  main{grid-template-columns:1fr}
+  .doors{grid-template-columns:repeat(4,1fr)}
+  .treebox{position:static;max-width:380px;margin:0 auto}
+}
+@media (max-width:520px){.doors{grid-template-columns:repeat(3,1fr);gap:10px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<canvas id="fx" aria-hidden="true"></canvas>
+
+<header>
+  <div>
+    <h1>Advent Calendar</h1>
+    <p class="sub">Baron Frostbite froze Christmas. Win 24 games to melt the ice and save the tree.</p>
+  </div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Mode">
+      <button id="m-free" aria-pressed="true" title="Every door is open to play">Free play</button>
+      <button id="m-real" aria-pressed="false" title="Doors unlock on their date in December">Real dates</button>
+    </div>
+    <button class="chip" id="snd" aria-pressed="true">🔔 Sound on</button>
+    <button class="chip" id="mus" aria-pressed="false">🎵 Music off</button>
+    <button class="chip" id="reset">Reset</button>
+  </div>
+</header>
+
+<main>
+  <section aria-label="Calendar">
+    <div class="stats"><span>Doors <b id="s-doors">0</b>/24</span><span>Stars <b id="s-stars">0</b>/72</span></div>
+    <div class="doors" id="doors"></div>
+  </section>
+  <aside class="treebox" aria-label="Your tree">
+    <h2>Your tree</h2>
+    <svg id="tree" viewBox="0 0 300 350" role="img" aria-label="Christmas tree with collected ornaments"></svg>
+    <div class="bar"><i id="bar"></i></div>
+    <p id="treecap">Win a game to hang the first ornament.</p>
+  </aside>
+</main>
+<footer>Tip: every door has a different game. One star opens it; replay for all three. Sound effects and music are optional.</footer>
+
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-labelledby="mtitle">
+  <div class="panel" tabindex="-1">
+    <button class="x" id="close" aria-label="Close">✕</button>
+    <h2 id="mtitle"></h2>
+    <p id="mhelp"></p>
+    <div class="stagebox" id="stage"></div>
+  </div>
+</div>
+<div class="modal intro" id="intro" hidden role="dialog" aria-modal="true" aria-labelledby="introt">
+  <div class="panel" tabindex="-1">
+    <div class="big">🥶🎄</div>
+    <h2 id="introt">Christmas is frozen!</h2>
+    <p>Baron Frostbite has shattered the Christmas Star into 24 shards and locked each one behind an icy door.</p>
+    <p>Beat the game behind every door to win the shard back, hang a glowing ornament and thaw the tree. Watch out: the Baron himself waits behind doors <b>8</b>, <b>16</b> and <b>24</b>.</p>
+    <button class="btn" id="go">Save Christmas! 🎅</button>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<noscript><p style="position:relative;z-index:2;text-align:center">This game needs JavaScript.</p></noscript>
+
+<script>
+(() => {
+'use strict';
+const $ = (s, r = document) => r.querySelector(s);
+const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pick = a => a[Math.random() * a.length | 0];
+
+/* ---------- save ---------- */
+const KEY = 'advent-calendar-game-v1';
+let save = { stars: {}, mode: 'free', sound: true, music: false, intro: false };
+try { Object.assign(save, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch (e) {} };
+
+/* ---------- sound ---------- */
+let AC = null;
+function tone(f, d = .15, type = 'sine', v = .06, delay = 0) {
+  if (!save.sound) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)();
+    const t = AC.currentTime + delay, o = AC.createOscillator(), g = AC.createGain();
+    o.type = type; o.frequency.value = f;
+    g.gain.setValueAtTime(v, t); g.gain.exponentialRampToValueAtTime(.0001, t + d);
+    o.connect(g); g.connect(AC.destination); o.start(t); o.stop(t + d);
+  } catch (e) {}
+}
+const jingle = () => [523, 659, 784, 1047].forEach((f, i) => tone(f, .28, 'triangle', .06, i * .1));
+
+/* ---------- content ---------- */
+const ORDER = [7,19,2,14,24,9,21,5,16,11,1,23,12,4,18,8,22,13,6,17,3,20,10,15];
+const GIFTS = ['🔔','⭐','🎁','🧦','🍪','🦌','⛄','🕯️','🍬','🧸','🎀','🥛','🍊','🧣','🧤','🎄','❄️','🛷','🎅','🤶','🎶','🍫','🌟','👼'];
+const TREATS = [
+  'A silver bell to ring in the season.','A star to guide the way.','A little gift for the tree.','A cozy striped stocking.',
+  'Fresh-baked cookies, still warm.','A reindeer joins the team.','A snowman with a carrot nose.','A candle for the long winter night.',
+  'A sweet candy-cane treat.','A teddy bear for the shelf.','A ribbon, perfectly tied.','A glass of milk for Santa.',
+  'A tangerine for the toe of the stocking.','A warm scarf against the cold.','Mittens for snowball fights.','A tiny pine for the tree.',
+  'A snowflake. No two are alike.','A sleigh, ready for the sky.','Santa waves hello.','Mrs. Claus brings hot cocoa.',
+  'A carol drifts through the snow.','Chocolate. Need we say more?','A wish upon the brightest star.','An angel for the top. Merry Christmas!'
+];
+const PLAN = ['catch', 'memory', 'flight', 'quiz', 'snowball', 'simon', 'bakery', 'tap', 'scramble'];
+const BOSS = [8, 16, 24];
+const gameFor = d => BOSS.includes(d) ? 'boss' : PLAN[(d - 1) % 9];
+const JOKES = ['What do snowmen eat for breakfast? Snowflakes!','Why is Santa so good at gardening? He loves to hoe, hoe, hoe.','What is a snowman\'s favourite place to shop? Iceland.','Why did the elf go to school? To improve his elf-esteem.','What do you call Santa\'s helpers? Subordinate clauses.','Why was the snowman looking through the carrots? He was picking his nose.','What\'s Rudolph\'s favourite game? Hide and sneak.','What do reindeer hang on their trees? Horn-aments.','Why do mummies love Christmas? All the wrapping!','What did the gingerbread man put on his bed? A cookie sheet.','Who is never hungry at Christmas? The turkey. He is always stuffed.','What do you get when you cross a snowman with a vampire? Frostbite.'];
+const BARON_WIN = ['Impossible! My ice is melting!','Hmph. One shard. I have 23 more.','Lucky shot, little elf…','Brrr-illiant. I mean, curses!','My frosty plan is cracking!'];
+const BARON_LOSE = ['Ha ha! Frozen solid!','Is that all you\'ve got, little elf?','Winter always wins!','Try again. I love watching you shiver.','The door is MINE.'];
+const levelOf = d => Math.min(3, Math.floor((d - 1) / 6));
+const QUIZ = [
+  ['Which reindeer has a famously red nose?', 'Rudolph', 'Dasher', 'Blitzen'],
+  ['Which country is the Christmas tree tradition most linked to?', 'Germany', 'Brazil', 'Japan'],
+  ['What do children hang by the fireplace for gifts?', 'Stockings', 'Scarves', 'Boots'],
+  ['How many days does the famous carol count?', 'Twelve', 'Seven', 'Twenty-four'],
+  ['The word "Advent" comes from a Latin word meaning…', 'Arrival', 'Winter', 'Gift'],
+  ['Who wrote "A Christmas Carol"?', 'Charles Dickens', 'Mark Twain', 'Jane Austen'],
+  ['Which Tchaikovsky ballet is a Christmas favourite?', 'The Nutcracker', 'Swan Lake', 'Giselle'],
+  ['Which plant with red leaves is a Christmas classic?', 'Poinsettia', 'Tulip', 'Cactus'],
+  ['The Magi brought gold, frankincense and…', 'Myrrh', 'Silver', 'Spice'],
+  ['A candy cane is shaped like a shepherd\'s…', 'Crook', 'Hat', 'Bell'],
+  ['In Russia, who brings gifts with the Snow Maiden?', 'Ded Moroz', 'Santa Claus', 'Saint Nicholas'],
+  ['What do kids often leave out for Santa?', 'Milk and cookies', 'Pizza', 'Salad'],
+  ['In which month is Christmas Day?', 'December', 'November', 'January']
+];
+const WORDS = [
+  ['SANTA','CAROL','HOLLY','ANGEL','TINSEL','CANDLE'],
+  ['SLEIGH','PRESENT','WREATH','COOKIE','CHIMNEY','SNOWMAN'],
+  ['REINDEER','STOCKING','ORNAMENT','SNOWFLAKE','FIREPLACE'],
+  ['MISTLETOE','GINGERBREAD','POINSETTIA','CHRISTMAS','NUTCRACKER']
+];
+const META = {
+  flight:  { name: 'Reindeer Dash', help: 'Tap, click or press Space to fly. Slip through the icicles and grab the stars!', run: runFlight },
+  snowball:{ name: 'Snowball Fight', help: 'Tap to throw snowballs at the ice cubes 🧊. Never hit an elf! 🧝', run: runSnow },
+  bakery:  { name: 'Gingerbread Bakery', help: 'Stop the needle in the green zone to bake 5 perfect cookies. Tap Bake or press Space.', run: runBakery },
+  boss:    { name: 'Boss: Baron Frostbite', help: 'Pelt the Baron with snowballs before time runs out! Elves are not targets.', run: runSnow },
+  catch:   { name: 'Sleigh Catch',  help: 'Slide the sleigh to catch gifts. Dodge the coal! Drag, or use ← →.', run: runCatch },
+  memory:  { name: 'Memory Match',  help: 'Flip the cards and find every pair in as few moves as you can.', run: runMemory },
+  quiz:    { name: 'Christmas Quiz', help: 'Three questions. Get at least one right to open the door.', run: runQuiz },
+  tap:     { name: 'Gift Pop',      help: 'Tap the gifts as they pop up. Don\'t touch the coal!', run: runTap },
+  simon:   { name: 'Light Show',    help: 'Watch the lights, then repeat the pattern. You have 3 lives.', run: runSimon },
+  scramble:{ name: 'Word Scramble', help: 'Unscramble three Christmas words. Tap letters or type them.', run: runScramble }
+};
+
+/* ---------- availability ---------- */
+function unlocked(d) {
+  if (save.mode === 'free') return true;
+  const n = new Date();
+  return n.getMonth() === 11 && n.getDate() >= d;
+}
+const starsOf = d => save.stars[d] || 0;
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg) {
+  const t = $('#toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+/* ---------- calendar ---------- */
+const doorEls = {};
+function buildDoors() {
+  const wrap = $('#doors');
+  ORDER.forEach(d => {
+    const b = el('button', 'door');
+    b.dataset.tone = d % 3;
+    b.innerHTML = '<span class="lockico" aria-hidden="true">🔒</span><span class="back"><span class="gift"></span><span class="st"></span></span>' +
+      '<span class="front"><span class="num">' + d + '</span><span class="knob"></span></span>';
+    b.addEventListener('click', () => onDoor(d, b));
+    wrap.append(b); doorEls[d] = b;
+  });
+}
+function updateDoor(d) {
+  const b = doorEls[d], s = starsOf(d), lock = !unlocked(d);
+  b.classList.toggle('locked', lock && !s);
+  b.classList.toggle('open', s > 0);
+  $('.gift', b).textContent = s ? GIFTS[d - 1] : '';
+  $('.st', b).textContent = s ? '★'.repeat(s) + '☆'.repeat(3 - s) : '';
+  b.setAttribute('aria-label', 'Door ' + d + (s ? ', opened, ' + s + ' of 3 stars. Play again' : lock ? ', locked' : ', closed. Play to open'));
+}
+function onDoor(d, b) {
+  if (!unlocked(d) && !starsOf(d)) {
+    b.classList.remove('shake'); void b.offsetWidth; b.classList.add('shake');
+    toast('Door ' + d + ' opens on December ' + d + '. Try Free play!');
+    tone(180, .2, 'square', .03);
+    return;
+  }
+  openGame(d);
+}
+function updateStats() {
+  let doors = 0, stars = 0;
+  for (let d = 1; d <= 24; d++) { const s = starsOf(d); if (s) doors++; stars += s; }
+  $('#s-doors').textContent = doors; $('#s-stars').textContent = stars;
+  $('#bar').style.width = (doors / 24 * 100) + '%';
+  $('#treecap').textContent = (doors === 0 ? 'The tree is frozen solid. Win a game to start thawing it!' : doors < 6 ? 'The ice is cracking…' : doors < 12 ? 'Colours are creeping back!' :
+    doors < 18 ? 'Warm lights are twinkling!' : doors < 24 ? 'Baron Frostbite is melting!' : 'Christmas is saved! 🎄') + ' (' + doors + '/24)';
+}
+function updateAll() { for (let d = 1; d <= 24; d++) updateDoor(d); updateStats(); renderTree(); }
+
+/* ---------- tree ---------- */
+const ROWS = [2, 3, 4, 5, 5, 5];
+const SLOTS = (() => {
+  const out = [];
+  ROWS.forEach((n, i) => {
+    const y = 100 + i * 41, half = (y - 45) / 275 * 112;
+    const sp = Math.min(40, 2 * half / n);
+    for (let k = 0; k < n; k++) out.push([150 + (k - (n - 1) / 2) * sp, y]);
+  });
+  return out;
+})();
+const NS = 'http://www.w3.org/2000/svg';
+function renderTree(fresh) {
+  const svg = $('#tree'); svg.innerHTML = '';
+  const add = (tag, attrs, text) => { const n = document.createElementNS(NS, tag); for (const k in attrs) n.setAttribute(k, attrs[k]); if (text) n.textContent = text; svg.append(n); return n; };
+  add('rect', { x: 134, y: 300, width: 32, height: 40, rx: 4, fill: '#7a4a24' });
+  add('polygon', { points: '150,118 36,308 264,308', fill: '#165a3a' });
+  add('polygon', { points: '150,68 62,206 238,206', fill: '#1e7a4d' });
+  add('polygon', { points: '150,30 94,124 206,124', fill: '#2a9a63' });
+  let n = 0; for (let d = 1; d <= 24; d++) if (starsOf(d)) n++;
+  const pr = n / 24;
+  for (let i = 0; i < Math.round(pr * 22); i++) {
+    const y = 78 + i * 10.5, half = (y - 45) / 275 * 112 * .92, side = i % 2 ? 1 : -1;
+    const c = add('circle', { cx: 150 + side * half * (.35 + ((i * 37) % 10) / 16), cy: y, r: 2.6, fill: ['#ff5d6c', '#ffd35c', '#5aa8ff', '#fff'][i % 4], class: 'tw' });
+    c.style.animationDelay = (i * .17 % 1.4) + 's';
+  }
+  add('text', { x: 150, y: 28, class: pr === 1 ? 'starglow' : '', opacity: .25 + .75 * pr, style: 'font-size:34px' }, '⭐');
+  svg.style.filter = 'saturate(' + (.12 + .88 * pr) + ') hue-rotate(' + ((1 - pr) * 35) + 'deg) brightness(' + (.82 + .18 * pr) + ')';
+  SLOTS.forEach(([x, y], i) => {
+    const d = ORDER[i];
+    if (starsOf(d)) add('text', { x, y, class: d === fresh ? 'pop' : '' }, GIFTS[d - 1]);
+    else add('circle', { cx: x, cy: y, r: 4, fill: 'rgba(255,255,255,.22)' });
+  });
+}
+
+/* ---------- modal / game runner ---------- */
+let cur = null;
+const modal = $('#modal'), stage = $('#stage');
+function openGame(d) {
+  const meta = META[gameFor(d)];
+  cur = { d, cleanups: [], opener: document.activeElement, done: false };
+  $('#mtitle').textContent = 'Day ' + d + ' · ' + meta.name;
+  $('#mhelp').textContent = meta.help;
+  stage.innerHTML = '';
+  modal.hidden = false; document.body.classList.add('lock');
+  meta.run(makeCtx(d));
+  $('.panel').focus();
+}
+function makeCtx(d) {
+  const c = cur;
+  return {
+    day: d, level: levelOf(d), boss: BOSS.indexOf(d) + 1, stage,
+    later: (fn, ms) => { const id = setTimeout(fn, ms); c.cleanups.push(() => clearTimeout(id)); return id; },
+    every: (fn, ms) => { const id = setInterval(fn, ms); c.cleanups.push(() => clearInterval(id)); return id; },
+    on: (t, ev, fn, o) => { t.addEventListener(ev, fn, o); c.cleanups.push(() => t.removeEventListener(ev, fn, o)); },
+    clean: fn => c.cleanups.push(fn),
+    finish: stars => finish(d, stars)
+  };
+}
+function runCleanups() { if (!cur) return; cur.cleanups.forEach(f => { try { f(); } catch (e) {} }); cur.cleanups = []; }
+function closeGame() {
+  if (!cur) return;
+  runCleanups();
+  const o = cur.opener; cur = null;
+  modal.hidden = true; document.body.classList.remove('lock'); stage.innerHTML = '';
+  if (o && o.focus) o.focus();
+}
+function gate(ctx, host, label, fn) {
+  const g = el('div', 'gate'); const b = el('button', 'btn', label);
+  g.append(b); host.append(g); b.focus();
+  b.addEventListener('click', () => { g.remove(); fn(); });
+}
+function finish(d, stars) {
+  if (!cur || cur.done) return;
+  cur.done = true; runCleanups();
+  const box = el('div', 'result');
+  if (stars > 0) {
+    jingle();
+    box.innerHTML = '<div class="big" aria-label="' + stars + ' stars">' + '★'.repeat(stars) + '☆'.repeat(3 - stars) + '</div>' +
+      '<h3>' + (stars === 3 ? 'Perfect!' : stars === 2 ? 'Well done!' : 'Nice one!') + '</h3><p>' + GIFTS[d - 1] + ' ' + TREATS[d - 1] + '</p>' +
+      '<p class="joke">😄 ' + JOKES[(d - 1) % JOKES.length] + '</p><div class="baron">🥶 “' + pick(BARON_WIN) + '”</div>';
+    FX.confetti(stars * 30);
+    const row = el('div', 'row');
+    const open = el('button', 'btn', 'Hang it on the tree');
+    open.onclick = () => {
+      const was = starsOf(d);
+      save.stars[d] = Math.max(was, stars); persist();
+      closeGame(); updateDoor(d); updateStats(); renderTree(was ? null : d);
+      if (!was) {
+        const de = doorEls[d]; de.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        de.classList.add('fresh'); setTimeout(() => de.classList.remove('fresh'), 1200);
+        setTimeout(() => { const r = de.getBoundingClientRect(); FX.burst(r.left + r.width / 2, r.top + r.height / 2, 22, [GIFTS[d - 1], '✨', '⭐']); }, 450);
+      }
+      if (Object.keys(save.stars).filter(k => save.stars[k] > 0).length === 24 && !was) setTimeout(celebrate, 1400);
+    };
+    row.append(open);
+    if (stars < 3) { const again = el('button', 'btn ghost', 'Try for more stars'); again.onclick = () => { const was = starsOf(d); save.stars[d] = Math.max(was, stars); persist(); closeGame(); updateAll(); openGame(d); }; row.append(again); }
+    box.append(row);
+    stage.innerHTML = ''; stage.append(box); open.focus();
+  } else {
+    tone(196, .4, 'sawtooth', .04);
+    box.innerHTML = '<div class="big">☆☆☆</div><h3>Not quite</h3><div class="baron">🥶 “' + pick(BARON_LOSE) + '”</div>';
+    const row = el('div', 'row');
+    const again = el('button', 'btn', 'Try again'); again.onclick = () => { closeGame(); openGame(d); };
+    const quit = el('button', 'btn ghost', 'Back to calendar'); quit.onclick = closeGame;
+    row.append(again, quit); box.append(row);
+    stage.innerHTML = ''; stage.append(box); again.focus();
+  }
+}
+
+/* ---------- effects ---------- */
+const FX = (() => {
+  const c = $('#fx'), g = c.getContext('2d'); let w, h, ps = [], run = false, last = 0;
+  const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COL = ['#ff5d6c', '#3fd18a', '#ffd35c', '#5aa8ff', '#ffffff'];
+  function loop(t) {
+    const dt = Math.min(.05, (t - last) / 1000); last = t; g.clearRect(0, 0, w, h);
+    ps = ps.filter(p => (p.life -= dt) > 0);
+    ps.forEach(p => {
+      p.vy += p.gr * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.rot += p.vr * dt;
+      g.globalAlpha = Math.min(1, p.life * 2); g.save(); g.translate(p.x, p.y); g.rotate(p.rot);
+      if (p.e) { g.font = p.s + 'px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.e, 0, 0); }
+      else { g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 3, p.s, p.s * .6); }
+      g.restore();
+    });
+    g.globalAlpha = 1;
+    if (ps.length) requestAnimationFrame(loop); else { run = false; g.clearRect(0, 0, w, h); }
+  }
+  const kick = () => { if (!run) { run = true; last = performance.now(); requestAnimationFrame(loop); } };
+  return {
+    burst(x, y, n = 14, em = ['✨']) {
+      if (RM) return;
+      for (let i = 0; i < n; i++) { const a = Math.random() * 6.283, v = 80 + Math.random() * 220; ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 80, gr: 420, life: .7 + Math.random() * .5, rot: 0, vr: 0, s: 16 + Math.random() * 14, e: pick(em) }); }
+      kick();
+    },
+    confetti(n = 90) {
+      if (RM) return;
+      for (let i = 0; i < n; i++) ps.push({ x: Math.random() * w, y: -20 - Math.random() * h * .4, vx: (Math.random() - .5) * 120, vy: 100 + Math.random() * 200, gr: 60, life: 2.5 + Math.random() * 1.5, rot: Math.random() * 6, vr: (Math.random() - .5) * 10, s: 8 + Math.random() * 8, c: pick(COL) });
+      kick();
+    },
+    firework(x, y) {
+      if (RM) return;
+      const col = pick(COL);
+      for (let i = 0; i < 44; i++) { const a = Math.random() * 6.283, v = 60 + Math.random() * 200; ps.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, gr: 120, life: 1 + Math.random() * .6, rot: 0, vr: 0, s: 7, c: col }); }
+      kick();
+    }
+  };
+})();
+const ptr = (cv, e, W, H) => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * W / r.width, y: (e.clientY - r.top) * H / r.height }; };
+const toClient = (cv, x, y, W, H) => { const r = cv.getBoundingClientRect(); return { x: r.left + x * r.width / W, y: r.top + y * r.height / H }; };
+const hit = cv => { cv.classList.remove('hit'); void cv.offsetWidth; cv.classList.add('hit'); };
+
+/* ---------- game: sleigh catch (combos, golden stars, clocks) ---------- */
+function runCatch(ctx) {
+  const W = 340, H = 420, dur = 25;
+  const hud = el('div', 'hud'), cv = el('canvas'); cv.width = W; cv.height = H; cv.setAttribute('aria-label', 'Game area');
+  ctx.stage.append(hud, cv);
+  const g = cv.getContext('2d');
+  const speed = 130 + ctx.level * 32, gap = Math.max(.34, .72 - ctx.level * .07);
+  const expected = Math.floor(dur / gap * .6);
+  const T = [Math.round(expected * .5), Math.round(expected * 1.1), Math.round(expected * 1.8)];
+  const GOOD = ['🎁', '🍬', '🔔', '🍪'];
+  let px = W / 2, score = 0, left = dur, items = [], spawn = .4, last = 0, raf = 0, dir = 0, flash = 0, streak = 0, tick = -1, msg = '', msgT = 0;
+  const mult = () => Math.min(4, 1 + Math.floor(streak / 5));
+  const say = s => { msg = s; msgT = .9; };
+  const setHud = () => hud.innerHTML = '<span>Score <b>' + Math.max(0, score) + '</b></span><span>' + (mult() > 1 ? '🔥 <b>x' + mult() + '</b> combo' : 'Goal <b>' + T[2] + '</b>') + '</span><span>Time <b>' + Math.ceil(left) + '</b></span>';
+  setHud();
+  const moveTo = e => { px = Math.max(30, Math.min(W - 30, ptr(cv, e, W, H).x)); };
+  ctx.on(cv, 'pointermove', moveTo); ctx.on(cv, 'pointerdown', moveTo);
+  ctx.on(document, 'keydown', e => { if (e.key === 'ArrowLeft') { dir = -1; e.preventDefault(); } if (e.key === 'ArrowRight') { dir = 1; e.preventDefault(); } });
+  ctx.on(document, 'keyup', e => { if ((e.key === 'ArrowLeft' && dir < 0) || (e.key === 'ArrowRight' && dir > 0)) dir = 0; });
+  ctx.clean(() => cancelAnimationFrame(raf));
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    g.fillStyle = 'rgba(255,255,255,.92)'; g.fillRect(0, H - 12, W, 12);
+    g.textAlign = 'center'; g.textBaseline = 'middle';
+    items.forEach(it => { g.font = (it.k === 'gold' ? 38 : 30) + 'px serif'; g.fillText(it.e, it.x, it.y); });
+    g.font = '46px serif'; g.fillText('🛷', px, H - 42);
+    if (msgT > 0) { g.globalAlpha = Math.min(1, msgT * 2); g.fillStyle = '#ffd35c'; g.font = 'bold 26px Georgia'; g.fillText(msg, W / 2, 150 - (0.9 - msgT) * 30); g.globalAlpha = 1; }
+    if (flash > 0) { g.fillStyle = 'rgba(211,58,69,' + flash + ')'; g.fillRect(0, 0, W, H); flash -= .02; }
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    left -= dt; msgT -= dt; px = Math.max(30, Math.min(W - 30, px + dir * 320 * dt));
+    spawn -= dt;
+    if (spawn <= 0) {
+      spawn = gap * (.8 + Math.random() * .4);
+      const r = Math.random(); let k = 'good', e = pick(GOOD);
+      if (r < .24) { k = 'coal'; e = '🌑'; } else if (r < .30) { k = 'gold'; e = '🌟'; } else if (r < .35) { k = 'clock'; e = '⏰'; }
+      items.push({ x: 24 + Math.random() * (W - 48), y: -20, k, e, v: speed * (.85 + Math.random() * .4) * (k === 'gold' ? 1.35 : 1) });
+    }
+    items.forEach(it => it.y += it.v * dt);
+    items = items.filter(it => {
+      if (it.y > H - 66 && it.y < H - 22 && Math.abs(it.x - px) < 36) {
+        const c = toClient(cv, it.x, it.y, W, H);
+        if (it.k === 'coal') { score -= 3; streak = 0; flash = .3; hit(cv); say('Ouch! -3'); tone(150, .2, 'sawtooth', .04); FX.burst(c.x, c.y, 8, ['💨']); }
+        else if (it.k === 'clock') { left += 3; say('+3 seconds!'); tone(880, .2, 'triangle', .06); FX.burst(c.x, c.y, 8, ['⏰', '✨']); }
+        else {
+          const pts = it.k === 'gold' ? 5 : 1; score += pts * mult(); streak++;
+          if (it.k === 'gold') { say('GOLDEN! +' + 5 * mult()); FX.burst(c.x, c.y, 14, ['🌟', '✨']); tone(1047, .25, 'triangle', .07); }
+          else { tone(600 + Math.random() * 400, .08, 'triangle', .05); FX.burst(c.x, c.y, 4, ['✨']); }
+          if (streak > 0 && streak % 5 === 0) { say('Combo x' + mult() + '!'); tone(784, .2, 'square', .04); }
+        }
+        setHud(); return false;
+      }
+      if (it.y >= H + 30) { if (it.k === 'good' || it.k === 'gold') { if (streak) { streak = 0; setHud(); } } return false; }
+      return true;
+    });
+    const t = Math.ceil(left); if (t !== tick) { tick = t; setHud(); }
+    draw();
+    if (left <= 0) { cancelAnimationFrame(raf); ctx.finish(score >= T[2] ? 3 : score >= T[1] ? 2 : score >= T[0] ? 1 : 0); }
+  }
+  draw();
+  gate(ctx, ctx.stage, 'Start', () => { last = performance.now(); raf = requestAnimationFrame(frame); });
+}
+
+/* ---------- game: reindeer dash (flappy-style flight) ---------- */
+function runFlight(ctx) {
+  const W = 340, H = 420, dur = 22, X = 80;
+  const hud = el('div', 'hud'), cv = el('canvas'); cv.width = W; cv.height = H; cv.setAttribute('aria-label', 'Game area');
+  ctx.stage.append(hud, cv);
+  const g = cv.getContext('2d');
+  const spd = 130 + ctx.level * 25, every = Math.max(1.1, 1.7 - ctx.level * .12), gapH = 150 - ctx.level * 10;
+  const T = Math.max(3, Math.round((Math.floor(dur / every) - 1) * .6));
+  let y = H / 2, vy = 0, obs = [], left = dur, lives = 3, inv = 0, got = 0, last = 0, raf = 0, spawn = .5, tick = -1, flash = 0, started = false;
+  const setHud = () => hud.innerHTML = '<span>' + '❤️'.repeat(lives) + '</span><span>Stars <b>' + got + '/' + T + '</b></span><span>Time <b>' + Math.ceil(left) + '</b></span>';
+  setHud();
+  const flap = () => { if (!started) return; vy = -330; tone(500, .05, 'triangle', .04); };
+  ctx.on(cv, 'pointerdown', flap);
+  ctx.on(document, 'keydown', e => { if (e.key === ' ' || e.key === 'ArrowUp') { flap(); e.preventDefault(); } });
+  ctx.clean(() => cancelAnimationFrame(raf));
+  function crash() {
+    lives--; inv = 1.6; vy = 0; y = H / 2; flash = .35; hit(cv); setHud(); tone(150, .3, 'sawtooth', .05);
+    if (lives <= 0) { cancelAnimationFrame(raf); ctx.finish(0); }
+  }
+  function draw() {
+    g.clearRect(0, 0, W, H);
+    obs.forEach(o => {
+      g.fillStyle = '#bfe6ff';
+      g.beginPath(); g.moveTo(o.x - 24, 0); g.lineTo(o.x + 24, 0); g.lineTo(o.x, o.gy - gapH / 2); g.fill();
+      g.beginPath(); g.moveTo(o.x - 24, H); g.lineTo(o.x + 24, H); g.lineTo(o.x, o.gy + gapH / 2); g.fill();
+      if (!o.taken) { g.font = '28px serif'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText('⭐', o.x, o.gy); }
+    });
+    if (inv <= 0 || Math.floor(inv * 8) % 2) {
+      g.save(); g.translate(X, y); g.rotate(Math.max(-.5, Math.min(.6, vy / 600))); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.font = '34px serif'; g.fillText('🛷', 0, 6); g.font = '30px serif'; g.fillText('🦌', 34, 0); g.restore();
+    }
+    if (flash > 0) { g.fillStyle = 'rgba(211,58,69,' + flash + ')'; g.fillRect(0, 0, W, H); flash -= .02; }
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    left -= dt; inv -= dt; vy += 1000 * dt; y += vy * dt; spawn -= dt;
+    if (spawn <= 0) { spawn = every; obs.push({ x: W + 30, gy: 110 + Math.random() * (H - 220), taken: false }); }
+    obs.forEach(o => o.x -= spd * dt);
+    obs = obs.filter(o => o.x > -40);
+    for (const o of obs) {
+      if (!o.taken && Math.hypot(o.x - X, y - o.gy) < 28) { o.taken = true; got++; setHud(); tone(988, .12, 'triangle', .06); const c = toClient(cv, X, y, W, H); FX.burst(c.x, c.y, 8, ['⭐', '✨']); }
+      if (inv <= 0 && Math.abs(o.x - X) < 30 && (y - 14 < o.gy - gapH / 2 || y + 14 > o.gy + gapH / 2)) { crash(); break; }
+    }
+    if (inv <= 0 && (y < 14 || y > H - 14)) crash();
+    const t = Math.ceil(left); if (t !== tick) { tick = t; setHud(); }
+    draw();
+    if (left <= 0 && lives > 0) { cancelAnimationFrame(raf); ctx.finish(1 + (got >= T ? 1 : 0) + (lives >= 3 ? 1 : 0)); }
+  }
+  draw();
+  gate(ctx, ctx.stage, 'Tap to fly!', () => { started = true; last = performance.now(); raf = requestAnimationFrame(frame); flap(); });
+}
+
+/* ---------- game: snowball fight / boss ---------- */
+const BARON_HIT = ['Ouch!', 'My ice!', 'You pest!', 'Cold? Never!', 'Argh!', 'Not the nose!'];
+function runSnow(ctx) {
+  const W = 340, H = 420, boss = ctx.boss;
+  const dur = boss ? 35 : 22, spawnGap = Math.max(.38, .8 - ctx.level * .1), maxHp = boss ? [0, 8, 11, 14][boss] : 0;
+  const hud = el('div', 'hud'), cv = el('canvas'); cv.width = W; cv.height = H; cv.setAttribute('aria-label', 'Game area');
+  ctx.stage.append(hud, cv);
+  const g = cv.getContext('2d');
+  const expected = Math.floor(dur / spawnGap * .75), T = [Math.round(expected * .35), Math.round(expected * .55), Math.round(expected * .75)];
+  let items = [], balls = [], score = 0, left = dur, hp = maxHp, last = 0, raf = 0, spawn = .3, tick = -1, flash = 0, bt = 0, bhit = 0, msg = '', msgT = 0, started = false;
+  const say = s => { msg = s; msgT = .8; };
+  const setHud = () => hud.innerHTML = boss
+    ? '<span>🥶 Baron <b>' + '❄'.repeat(Math.max(0, hp)) + '</b></span><span>Time <b>' + Math.ceil(left) + '</b></span>'
+    : '<span>Score <b>' + Math.max(0, score) + '</b></span><span>Goal <b>' + T[2] + '</b></span><span>Time <b>' + Math.ceil(left) + '</b></span>';
+  setHud();
+  const bossPos = () => ({ x: W / 2 + Math.sin(bt * (1.4 + (maxHp - hp) * .09)) * 110, y: 105 + Math.sin(bt * 2.1) * 25 });
+  ctx.on(cv, 'pointerdown', e => {
+    if (!started) return;
+    const p = ptr(cv, e, W, H); balls.push({ sx: W / 2, sy: H - 24, tx: p.x, ty: p.y, t: 0 }); tone(300, .06, 'square', .03);
+  });
+  ctx.clean(() => cancelAnimationFrame(raf));
+  function draw() {
+    g.clearRect(0, 0, W, H); g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillStyle = 'rgba(255,255,255,.92)'; g.fillRect(0, H - 12, W, 12);
+    items.forEach(it => { g.font = '36px serif'; g.fillText(it.e, it.x, it.y); });
+    if (boss) { const b = bossPos(); g.font = (84 + (bhit > 0 ? 10 : 0)) + 'px serif'; g.fillText('🥶', b.x + (bhit > 0 ? (Math.random() - .5) * 8 : 0), b.y); }
+    g.fillStyle = '#fff';
+    balls.forEach(b => { const k = b.t; g.beginPath(); g.arc(b.sx + (b.tx - b.sx) * k, b.sy + (b.ty - b.sy) * k - Math.sin(k * 3.14) * 24, 8 - k * 3, 0, 6.283); g.fill(); });
+    g.font = '40px serif'; g.fillText('🧑‍🎄', W / 2, H - 28);
+    if (msgT > 0) { g.globalAlpha = Math.min(1, msgT * 2); g.fillStyle = '#ffd35c'; g.font = 'bold 24px Georgia'; g.fillText(msg, W / 2, 200 - (.8 - msgT) * 30); g.globalAlpha = 1; }
+    if (flash > 0) { g.fillStyle = 'rgba(211,58,69,' + flash + ')'; g.fillRect(0, 0, W, H); flash -= .02; }
+  }
+  function land(b) {
+    if (boss) {
+      const p = bossPos();
+      if (Math.hypot(b.tx - p.x, b.ty - p.y) < 52) {
+        hp--; bhit = .2; say(pick(BARON_HIT)); tone(220 + hp * 20, .12, 'square', .05);
+        const c = toClient(cv, p.x, p.y, W, H); FX.burst(c.x, c.y, 12, ['❄️', '💥']); setHud();
+        if (hp <= 0) { cancelAnimationFrame(raf); const r = left / dur; ctx.finish(r >= .45 ? 3 : r >= .2 ? 2 : 1); return; }
+      }
+    }
+    let best = null, bd = 34;
+    items.forEach(it => { const d = Math.hypot(it.x - b.tx, it.y - b.ty); if (d < bd) { bd = d; best = it; } });
+    if (best) {
+      items.splice(items.indexOf(best), 1);
+      const c = toClient(cv, best.x, best.y, W, H);
+      if (best.k === 'elf') { score -= 3; flash = .3; hit(cv); say('Oops! Elf! -3'); tone(150, .2, 'sawtooth', .04); FX.burst(c.x, c.y, 6, ['😵']); }
+      else { score++; tone(600 + Math.random() * 400, .08, 'triangle', .05); FX.burst(c.x, c.y, 8, ['❄️', '✨']); }
+      setHud();
+    }
+  }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    left -= dt; bt += dt; bhit -= dt; msgT -= dt; spawn -= dt;
+    if (spawn <= 0) {
+      const elf = boss ? true : Math.random() < .22;
+      spawn = boss ? 1.3 : spawnGap * (.8 + Math.random() * .4);
+      const fromL = Math.random() < .5, sp = 70 + ctx.level * 22 + Math.random() * 40;
+      items.push({ x: fromL ? -20 : W + 20, y: 190 + Math.random() * 150, vx: fromL ? sp : -sp, k: elf ? 'elf' : 'ice', e: elf ? '🧝' : '🧊' });
+      if (!boss) items[items.length - 1].y = 60 + Math.random() * 270;
+    }
+    items.forEach(it => it.x += it.vx * dt);
+    items = items.filter(it => it.x > -40 && it.x < W + 40);
+    balls.forEach(b => b.t += dt / .17);
+    const done = balls.filter(b => b.t >= 1); balls = balls.filter(b => b.t < 1);
+    done.forEach(land);
+    const t = Math.ceil(left); if (t !== tick) { tick = t; setHud(); }
+    draw();
+    if (left <= 0) {
+      cancelAnimationFrame(raf);
+      ctx.finish(boss ? 0 : score >= T[2] ? 3 : score >= T[1] ? 2 : score >= T[0] ? 1 : 0);
+    }
+  }
+  draw();
+  gate(ctx, ctx.stage, boss ? 'Fight!' : 'Start', () => { started = true; last = performance.now(); raf = requestAnimationFrame(frame); });
+}
+
+/* ---------- game: gingerbread bakery (timing) ---------- */
+function runBakery(ctx) {
+  const zw = [.28, .22, .17, .13][ctx.level], spd = [.9, 1.2, 1.5, 1.8][ctx.level];
+  const hud = el('div', 'hud'), tray = el('div', 'tray', '&nbsp;'), meter = el('div', 'meter'), zone = el('div', 'zone'), needle = el('div', 'needle'), fb = el('p', 'status', '&nbsp;');
+  const wrap = el('div'); wrap.style.textAlign = 'center'; const go = el('button', 'btn', 'Bake! 🔥'); wrap.append(go);
+  meter.append(zone, needle); ctx.stage.append(hud, tray, meter, fb, wrap);
+  let r = 0, pts = 0, t = 0, p = 0, raf = 0, last = 0, center = .5, lock = false, ready = false;
+  const setHud = () => hud.innerHTML = '<span>Cookie <b>' + Math.min(5, r + 1) + '/5</b></span><span>Points <b>' + pts + '/10</b></span>';
+  function newZone() { center = zw / 2 + .04 + Math.random() * (1 - zw - .08); zone.style.left = ((center - zw / 2) * 100) + '%'; zone.style.width = (zw * 100) + '%'; }
+  function frame(now) {
+    raf = requestAnimationFrame(frame);
+    const dt = Math.min(.05, (now - last) / 1000 || 0); last = now;
+    if (!lock) t += dt * spd;
+    p = Math.abs((t % 2) - 1); needle.style.left = (p * 100) + '%';
+  }
+  function bake() {
+    if (lock || !ready) return; lock = true;
+    const d = Math.abs(p - center); let pt = 0, txt;
+    if (d <= zw / 4) { pt = 2; txt = 'Perfect! ✨'; tone(1047, .25, 'triangle', .07); } else if (d <= zw / 2) { pt = 1; txt = 'Good!'; tone(660, .15, 'triangle', .06); } else { txt = 'Burnt! 🔥'; tone(150, .3, 'sawtooth', .04); }
+    pts += pt; r++; tray.textContent = (tray.textContent.replace(/ /g, '') + (pt ? '🍪' : '🔥')); fb.textContent = txt; setHud();
+    const c = meter.getBoundingClientRect(); FX.burst(c.left + c.width * p, c.top, pt ? 10 : 6, pt ? ['🍪', '✨'] : ['💨']);
+    if (r >= 5) ctx.later(() => ctx.finish(pts >= 8 ? 3 : pts >= 5 ? 2 : pts >= 2 ? 1 : 0), 800);
+    else ctx.later(() => { lock = false; newZone(); fb.innerHTML = '&nbsp;'; }, 750);
+  }
+  go.onclick = bake;
+  ctx.on(document, 'keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); bake(); } });
+  ctx.clean(() => cancelAnimationFrame(raf));
+  newZone(); setHud();
+  gate(ctx, ctx.stage, 'Preheat the oven', () => { ready = true; last = performance.now(); raf = requestAnimationFrame(frame); go.focus(); });
+}
+
+/* ---------- game: memory ---------- */
+function runMemory(ctx) {
+  const pairs = [6, 8, 8, 10][ctx.level];
+  const syms = shuffle(['🎅','🦌','⛄','🎁','🔔','🍪','🎄','⭐','🧦','🕯️','🍬','🧸']).slice(0, pairs);
+  const cards = shuffle(syms.concat(syms));
+  const hud = el('div', 'hud'), grid = el('div', 'mem');
+  ctx.stage.append(hud, grid);
+  let first = null, lock = false, moves = 0, found = 0;
+  const setHud = () => hud.innerHTML = '<span>Moves <b>' + moves + '</b></span><span>Pairs <b>' + found + '/' + pairs + '</b></span>';
+  setHud();
+  cards.forEach(s => {
+    const b = el('button', 'card'); b.dataset.s = s; b.setAttribute('aria-label', 'Hidden card');
+    b.addEventListener('click', () => {
+      if (lock || b.classList.contains('up') || b.classList.contains('ok')) return;
+      b.classList.add('up'); b.textContent = s; b.setAttribute('aria-label', 'Card ' + s); tone(500, .06, 'triangle', .05);
+      if (!first) { first = b; return; }
+      moves++; const a = first; first = null;
+      if (a.dataset.s === s) {
+        a.classList.replace('up', 'ok'); b.classList.replace('up', 'ok'); found++; tone(784, .15, 'triangle', .06); setHud();
+        if (found === pairs) ctx.later(() => ctx.finish(moves <= pairs * 1.6 ? 3 : moves <= pairs * 2.4 ? 2 : 1), 600);
+      } else {
+        lock = true; setHud();
+        ctx.later(() => { [a, b].forEach(x => { x.classList.remove('up'); x.textContent = ''; x.setAttribute('aria-label', 'Hidden card'); }); lock = false; }, 750);
+      }
+    });
+    grid.append(b);
+  });
+}
+
+/* ---------- game: gift pop ---------- */
+function runTap(ctx) {
+  const dur = 20, spawnMs = Math.max(380, 720 - ctx.level * 90), pop = Math.max(480, 1050 - ctx.level * 140);
+  const expected = Math.floor(dur * 1000 / spawnMs * .75);
+  const T = [Math.round(expected * .3), Math.round(expected * .5), Math.round(expected * .7)];
+  const hud = el('div', 'hud'), grid = el('div', 'holes'); ctx.stage.append(hud, grid);
+  let score = 0, left = dur;
+  const setHud = () => hud.innerHTML = '<span>Score <b>' + Math.max(0, score) + '</b></span><span>Goal <b>' + T[2] + '</b></span><span>Time <b>' + left + '</b></span>';
+  setHud();
+  const holes = [];
+  for (let i = 0; i < 9; i++) {
+    const h = { b: el('button', 'hole'), busy: false, hit: false, coal: false };
+    h.b.setAttribute('aria-label', 'Hole');
+    h.b.addEventListener('click', () => {
+      if (!h.busy || h.hit) return;
+      h.hit = true;
+      if (h.coal) { score -= 2; h.b.textContent = '💥'; tone(150, .2, 'sawtooth', .04); } else { score++; h.b.textContent = '✨'; tone(600 + Math.random() * 400, .08, 'triangle', .05); }
+      setHud();
+    });
+    grid.append(h.b); holes.push(h);
+  }
+  function spawn() {
+    const free = holes.filter(h => !h.busy); if (!free.length) return;
+    const h = pick(free); h.busy = true; h.hit = false; h.coal = Math.random() < .25;
+    h.b.textContent = h.coal ? '🌑' : pick(['🎁', '🎀', '🍬', '⭐']);
+    h.b.classList.remove('up'); void h.b.offsetWidth; h.b.classList.add('up');
+    ctx.later(() => { h.b.classList.remove('up'); h.b.textContent = ''; h.busy = false; }, pop);
+  }
+  gate(ctx, ctx.stage, 'Start', () => {
+    ctx.every(spawn, spawnMs);
+    ctx.every(() => { left--; setHud(); if (left <= 0) ctx.finish(score >= T[2] ? 3 : score >= T[1] ? 2 : score >= T[0] ? 1 : 0); }, 1000);
+  });
+}
+
+/* ---------- game: light show (simon) ---------- */
+function runSimon(ctx) {
+  const target = [4, 5, 6, 8][ctx.level];
+  const pads = [{ c: '#ff5d6c', f: 262 }, { c: '#3fd18a', f: 330 }, { c: '#ffd35c', f: 392 }, { c: '#5aa8ff', f: 523 }];
+  const hud = el('div', 'hud'), board = el('div', 'pads'), status = el('p', 'status');
+  ctx.stage.append(hud, board, status);
+  let lives = 3, seq = [pick([0,1,2,3]), pick([0,1,2,3])], pos = 0, accepting = false;
+  const setHud = () => hud.innerHTML = '<span>Lives <b>' + '❤️'.repeat(lives) + '</b></span><span>Round <b>' + seq.length + '/' + target + '</b></span>';
+  setHud();
+  pads.forEach((p, i) => {
+    p.b = el('button', 'pad'); p.b.style.background = p.c; p.b.style.color = p.c; p.b.setAttribute('aria-label', 'Light ' + (i + 1));
+    p.b.addEventListener('click', () => press(i)); board.append(p.b);
+  });
+  function light(i, ms) { pads[i].b.classList.add('lit'); tone(pads[i].f, ms / 1000, 'sine', .08); ctx.later(() => pads[i].b.classList.remove('lit'), ms); }
+  function play() {
+    accepting = false; status.textContent = 'Watch…'; setHud();
+    const step = Math.max(420, 720 - ctx.level * 70);
+    seq.forEach((p, k) => ctx.later(() => light(p, step * .7), 500 + k * step));
+    ctx.later(() => { accepting = true; pos = 0; status.textContent = 'Your turn!'; }, 500 + seq.length * step);
+  }
+  function press(i) {
+    if (!accepting) return;
+    light(i, 220);
+    if (i === seq[pos]) {
+      pos++;
+      if (pos === seq.length) {
+        accepting = false;
+        if (seq.length >= target) { status.textContent = 'Perfect pattern!'; ctx.later(() => ctx.finish(lives), 600); }
+        else ctx.later(() => { seq.push(pick([0,1,2,3])); play(); }, 700);
+      }
+    } else {
+      lives--; accepting = false; setHud(); tone(150, .35, 'sawtooth', .05);
+      if (lives <= 0) { status.textContent = 'Out of lives!'; ctx.later(() => ctx.finish(0), 800); }
+      else { status.textContent = 'Oops! Watch again…'; ctx.later(play, 1000); }
+    }
+  }
+  gate(ctx, ctx.stage, 'Start', () => ctx.later(play, 200));
+}
+
+/* ---------- game: word scramble ---------- */
+function runScramble(ctx) {
+  const words = shuffle(WORDS[ctx.level]).slice(0, 3);
+  const prog = el('div', 'hud'), slots = el('div', 'slots'), tiles = el('div', 'tiles'), row = el('div', 'row');
+  row.style.cssText = 'display:flex;gap:8px;justify-content:center';
+  const back = el('button', 'btn ghost', '⌫ Undo'), clear = el('button', 'btn ghost', 'Clear'); row.append(back, clear);
+  ctx.stage.append(prog, slots, tiles, row);
+  let wi = 0, mistakes = 0, word = '', letters = [], used = [], picked = [], locked = false;
+  function setup() {
+    word = words[wi];
+    do { letters = shuffle(word.split('')); } while (letters.join('') === word);
+    used = letters.map(() => false); picked = []; locked = false; render();
+  }
+  function render() {
+    prog.innerHTML = '<span>Word <b>' + (wi + 1) + '/3</b></span><span>Mistakes <b>' + mistakes + '</b></span>';
+    slots.className = 'slots'; slots.innerHTML = '';
+    for (let i = 0; i < word.length; i++) slots.append(el('span', 'slot', picked[i] != null ? letters[picked[i]] : ''));
+    tiles.innerHTML = '';
+    letters.forEach((l, i) => { const t = el('button', 'tile', l); t.disabled = used[i]; t.onclick = () => take(i); tiles.append(t); });
+  }
+  function take(i) {
+    if (locked || used[i]) return;
+    used[i] = true; picked.push(i); tone(520, .05, 'triangle', .05); render();
+    if (picked.length === word.length) check();
+  }
+  function undo() { if (locked || !picked.length) return; used[picked.pop()] = false; render(); }
+  function check() {
+    locked = true;
+    if (picked.map(i => letters[i]).join('') === word) {
+      slots.classList.add('good'); jingle(); wi++;
+      ctx.later(() => wi >= 3 ? ctx.finish(mistakes === 0 ? 3 : mistakes <= 2 ? 2 : 1) : setup(), 800);
+    } else {
+      mistakes++; slots.classList.add('bad'); tone(150, .25, 'sawtooth', .04);
+      ctx.later(() => { used = letters.map(() => false); picked = []; locked = false; render(); }, 600);
+    }
+  }
+  back.onclick = undo; clear.onclick = () => { if (locked) return; used = letters.map(() => false); picked = []; render(); };
+  ctx.on(document, 'keydown', e => {
+    if (e.key === 'Backspace') { undo(); e.preventDefault(); return; }
+    if (/^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey) {
+      const ch = e.key.toUpperCase(), i = letters.findIndex((l, k) => l === ch && !used[k]);
+      if (i >= 0) take(i);
+    }
+  });
+  setup();
+}
+
+/* ---------- game: quiz ---------- */
+function runQuiz(ctx) {
+  const qs = shuffle(QUIZ).slice(0, 3);
+  let qi = 0, right = 0;
+  const hud = el('div', 'hud'), q = el('div', 'q'), ans = el('div', 'ans');
+  ctx.stage.append(hud, q, ans);
+  function show() {
+    hud.innerHTML = '<span>Question <b>' + (qi + 1) + '/3</b></span><span>Correct <b>' + right + '</b></span>';
+    const [text, good, ...bad] = qs[qi];
+    q.textContent = text; ans.innerHTML = '';
+    shuffle([good, ...bad]).forEach(a => {
+      const b = el('button', '', ''); b.textContent = a;
+      b.onclick = () => {
+        [...ans.children].forEach(x => { x.disabled = true; if (x.textContent === good) x.classList.add('right'); });
+        if (a === good) { right++; tone(784, .2, 'triangle', .06); } else { b.classList.add('wrong'); tone(150, .3, 'sawtooth', .04); }
+        hud.innerHTML = '<span>Question <b>' + (qi + 1) + '/3</b></span><span>Correct <b>' + right + '</b></span>';
+        ctx.later(() => { qi++; qi >= 3 ? ctx.finish(right) : show(); }, 1100);
+      };
+      ans.append(b);
+    });
+    ans.firstChild.focus();
+  }
+  show();
+}
+
+/* ---------- music ---------- */
+const MEL = [[659,1],[659,1],[659,2],[659,1],[659,1],[659,2],[659,1],[784,1],[523,1.5],[587,.5],[659,4],[698,1],[698,1],[698,1.5],[698,.5],[698,1],[659,1],[659,1],[659,.5],[659,.5],[659,1],[587,1],[587,1],[659,1],[587,2],[784,2]];
+let mi = 0, mt;
+function music() {
+  clearTimeout(mt);
+  if (!save.music || !save.sound) return;
+  const [f, b] = MEL[mi++ % MEL.length];
+  tone(f, .22 * b + .1, 'triangle', .022);
+  mt = setTimeout(music, b * 230);
+}
+function syncMusic() { const b = $('#mus'); b.setAttribute('aria-pressed', save.music); b.textContent = save.music ? '🎵 Music on' : '🎵 Music off'; }
+
+/* ---------- finale ---------- */
+function celebrate() {
+  const o = el('div', 'finale', '<div class="fly" aria-hidden="true">🦌🦌🦌🛷🎅</div><h2>Christmas is saved!</h2><p>All 24 shards are back, the Star shines again and Baron Frostbite has melted into a very sad puddle. Merry Christmas! 🎄</p>');
+  const b = el('button', 'btn', 'Merry Christmas! 🎁'); const wrap = el('div'); wrap.append(b); o.append(wrap); document.body.append(o);
+  jingle(); FX.confetti(160);
+  const iv = setInterval(() => { FX.firework(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .4)); tone(300 + Math.random() * 500, .3, 'triangle', .03); }, 450);
+  b.onclick = () => { clearInterval(iv); o.remove(); }; b.focus();
+}
+
+/* ---------- controls ---------- */
+function syncMode() {
+  $('#m-free').setAttribute('aria-pressed', save.mode === 'free');
+  $('#m-real').setAttribute('aria-pressed', save.mode === 'real');
+}
+function syncSound() {
+  const b = $('#snd'); b.setAttribute('aria-pressed', save.sound);
+  b.textContent = save.sound ? '🔔 Sound on' : '🔕 Sound off';
+}
+$('#m-free').onclick = () => { save.mode = 'free'; persist(); syncMode(); updateAll(); };
+$('#m-real').onclick = () => {
+  save.mode = 'real'; persist(); syncMode(); updateAll();
+  const n = new Date();
+  if (n.getMonth() !== 11) toast('Real dates: doors unlock from December 1.');
+};
+$('#snd').onclick = () => { save.sound = !save.sound; persist(); syncSound(); tone(660, .1); music(); };
+$('#mus').onclick = () => { save.music = !save.music; persist(); syncMusic(); music(); };
+$('#go').onclick = () => { save.intro = true; persist(); $('#intro').hidden = true; jingle(); FX.confetti(60); };
+$('#reset').onclick = () => {
+  if (confirm('Close all doors and clear your tree?')) { save.stars = {}; persist(); updateAll(); }
+};
+$('#close').onclick = closeGame;
+modal.addEventListener('click', e => { if (e.target === modal) closeGame(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && cur) closeGame(); });
+
+/* ---------- snow ---------- */
+(function snow() {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const c = $('#snow'), g = c.getContext('2d'); let w, h, f = [];
+  const size = () => { w = c.width = innerWidth; h = c.height = innerHeight; };
+  size(); addEventListener('resize', size);
+  for (let i = 0; i < 90; i++) f.push({ x: Math.random() * 2000, y: Math.random() * 1200, r: 1 + Math.random() * 2.6, v: 18 + Math.random() * 40, s: Math.random() * 6 });
+  let t0 = performance.now();
+  (function tick(t) {
+    const dt = Math.min(.05, (t - t0) / 1000); t0 = t;
+    g.clearRect(0, 0, w, h); g.fillStyle = 'rgba(255,255,255,.75)';
+    f.forEach(p => {
+      p.y += p.v * dt; p.s += dt; p.x += Math.sin(p.s) * 14 * dt;
+      if (p.y > h + 5) { p.y = -5; p.x = Math.random() * w; }
+      g.beginPath(); g.arc(p.x % w, p.y, p.r, 0, 6.283); g.fill();
+    });
+    requestAnimationFrame(tick);
+  })(t0);
+})();
+
+/* ---------- init ---------- */
+buildDoors(); syncMode(); syncSound(); syncMusic(); updateAll();
+if (!save.intro) { $('#intro').hidden = false; $('#go').focus(); }
+})();
+</script>
+</body>
+</html>

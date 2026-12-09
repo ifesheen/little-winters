@@ -1,0 +1,51 @@
+/* ------------ pixel-art theme ------------ */
+body.pixel{--ease:steps(6,end);--spring:steps(5,end);--grid:#1b203822}
+body.pixel .spread{background-size:12px 12px,12px 12px}
+body.pixel .korsi,body.pixel .tree-bg{filter:url(#px)}
+body.pixel .ic,body.pixel .mg,body.pixel .deco-sprig,body.pixel .prop svg,body.pixel .dec-pines,body.pixel .santa{filter:url(#px-s);shape-rendering:crispEdges}
+body.pixel .toc .ic,body.pixel .dots .ic,body.pixel .divider .ic{filter:none}
+body.pixel .poster img,body.pixel .cut image{image-rendering:pixelated}
+body.pixel .sheet-card,body.pixel .btn,body.pixel .pill,body.pixel .m-box,body.pixel .toc,body.pixel .box,body.pixel .q-card,body.pixel .poster-card,body.pixel .meme,body.pixel .mission,body.pixel .folder,body.pixel .d-page,body.pixel .player,body.pixel .amb,body.pixel .rec,body.pixel .tracks button,body.pixel .korsi-wrap,body.pixel .tree-stage,body.pixel .spot figure,body.pixel .flip>span,body.pixel .zine,body.pixel .reward-card,body.pixel .tag,body.pixel .podcast,body.pixel .hello-art,body.pixel .spread,body.pixel .board,body.pixel .ev-card .mg,body.pixel .chip-day,body.pixel .opts button,body.pixel .zv-panel,body.pixel .dish-info,body.pixel .toast,body.pixel .d-tabs button{border-radius:0!important}
+body.pixel .sheet-card,body.pixel .player,body.pixel .korsi-wrap,body.pixel .tree-stage,body.pixel .q-card,body.pixel .reward-card,body.pixel .m-box{border:0!important;box-shadow:0 -4px 0 var(--ink),0 4px 0 var(--ink),-4px 0 0 var(--ink),4px 0 0 var(--ink),8px 8px 0 #1b203866!important}
+body.pixel .sheet-card{margin:6px}
+body.pixel .btn,body.pixel .poster-card,body.pixel .meme,body.pixel .mission{border-width:4px;border-style:solid}
+body.pixel .band{border-bottom-width:4px;background-image:conic-gradient(#ffffff14 25%,transparent 0 50%,#ffffff14 0 75%,transparent 0);background-size:8px 8px}
+body.pixel .band.night{background-color:#1c3578}body.pixel .band.pine{background-color:#1f5642}body.pixel .band.frost{background-color:#27647f}
+body.pixel mark{box-shadow:4px 4px 0 var(--wine);border-radius:0}
+body.pixel .bar,body.pixel .bar i{border-radius:0}body.pixel .bar i{background:repeating-linear-gradient(90deg,#d62c36 0 8px,#f3c969 8px 16px)}
+canvas.pxt{image-rendering:pixelated;display:inline-block;max-width:100%;height:auto;vertical-align:middle}
+canvas.pxt{margin-inline:3px}
+canvas.pxv{display:block;image-rendering:pixelated;max-width:100%;border-radius:0}
+
+/* ------------ cozy corner and radio ------------ */
+.band.wood{background:repeating-linear-gradient(90deg,#00000014 0 3px,transparent 3px 62px),linear-gradient(#8a4c38,#6a3a2b)}
+.band.wood .band-art .cz-piece{width:clamp(130px,17vw,210px);height:auto}
+.cz-piece{display:block;width:100%;height:auto;overflow:visible}
+.cz-wrap{border:2px solid var(--ink);border-radius:18px;overflow:hidden;box-shadow:5px 5px 0 var(--ink);background:#6a3a2b}
+.cz-scene{display:block;width:100%;height:auto}
+.cz-item{cursor:pointer;outline:0}.cz-in{transition:filter .3s,transform .35s var(--spring);transform-box:fill-box;transform-origin:50% 100%}
+.cz-books:hover .cz-in,.cz-mug:hover .cz-in,.cz-bottle:hover .cz-in{transform:translateY(-8px)}
+.cz-note .cz-in{transform-origin:50% 0;animation:swing 5s ease-in-out infinite}
+.cz-item:hover .cz-in,.cz-item:focus-visible .cz-in{filter:brightness(1.08) drop-shadow(0 0 8px #ffe3a0)}
+.cz-window:hover .cz-in,.cz-curtain:hover .cz-in{filter:brightness(1.05)}.cz-window:focus-visible .cz-in{filter:drop-shadow(0 0 12px #ffe3a0)}
+.cz-steam path{stroke-dasharray:60 46;opacity:.7;animation:czsteam 3.200s calc(var(--i)*-1s) linear infinite}
+.cz-item.go .cz-steam path{opacity:1;animation-duration:1s}
+@keyframes czsteam{to{stroke-dashoffset:-212}}
+.cz-mug.go .cz-in{animation:czsip 1.200s var(--spring)}@keyframes czsip{35%{transform:translateY(-34px) rotate(-12deg)}}
+.cz-books.go .cz-in,.cz-bottle.go .cz-in{animation:wob .9s var(--spring)}
+.cz-note.go .cz-in{animation:wob 1.200s var(--spring)}
+.cz-curtain .cz-in{transform-origin:0 0;transition:transform 1s var(--ease)}.cz-scene.drawn .cz-curtain .cz-in{transform:scaleX(1.75)}
+.cz-night{transition:opacity 1.500s;pointer-events:none}.cz-scene.night .cz-night{opacity:.62}.cz-sun{transition:transform 1.500s}.cz-scene.night .cz-sun{transform:translate(0,-60px)}
+.cz-scene.night .cz-win,.cz-scene.night .cz-lamp{filter:drop-shadow(0 0 6px #ffd77a)}
+.cz-window .cz-win{animation:glow 5s var(--d) infinite}
+.cz-snow{animation:czfall 14s linear infinite}@keyframes czfall{0%{transform:translateY(-30px);opacity:0}15%,85%{opacity:1}100%{transform:translateY(60px);opacity:0}}
+.cz-birds{animation:czbird 26s linear infinite}@keyframes czbird{from{transform:translateX(-60px)}to{transform:translateX(520px)}}
+.cz-info{text-align:center;font-weight:800;color:#6a3a2b;margin:12px 0;min-height:1.900em}
+.hello-cozy{width:clamp(100px,17dvh,170px);transition:transform .3s var(--spring)}.hello-cozy:hover{transform:scale(1.08) rotate(-2deg)}
+.dec.cozy-l,.dec.cozy-r{bottom:2px;animation:none!important;z-index:2}.dec.cozy-l{left:8.600%;width:clamp(60px,6.400vw,108px)}.dec.cozy-r{right:8.200%;width:clamp(76px,8vw,136px)}
+.decor .s3,.decor .s4{display:none}
+.table-top{position:relative}
+.cv-prop{position:absolute;bottom:4%;display:block;pointer-events:none;filter:drop-shadow(0 18px 18px #000c)}.cv-prop.left{left:max(2vw,calc(50% - 440px));width:clamp(110px,15vw,200px)}.cv-prop.right{right:max(2vw,calc(50% - 470px));width:clamp(120px,18vw,240px)}
+@media (max-width:899px),(max-height:519px){.cv-prop{display:none}.dec.cozy-l,.dec.cozy-r{display:none}}
+@media (max-width:760px){.cz-wrap{box-shadow:3px 3px 0 var(--ink)}.hello-cozy{display:none}}
+body.pixel .cz-scene,body.pixel .cz-piece{filter:url(#px-s)}
